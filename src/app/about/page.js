@@ -12,6 +12,9 @@ export default function AboutPage() {
   const profileData = userData?.userProfileData;
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
     // Initialize Lenis smooth scroll
     const lenis = new Lenis({
       duration: 1.1,
@@ -37,7 +40,7 @@ export default function AboutPage() {
   }, []);
 
   return (
-    <div style={{ background: 'var(--bg-dark-950)', minHeight: '100vh', position: 'relative' }}>
+    <div style={{ background: 'var(--color-base, #13151C)', minHeight: '100vh', position: 'relative' }}>
       <Navigation />
 
       {/* Spacer to push content below fixed navigation */}

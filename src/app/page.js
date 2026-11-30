@@ -1,20 +1,110 @@
 "use client";
 
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Lenis from 'lenis';
+import Link from 'next/link';
+import { 
+  Github, 
+  Linkedin, 
+  Twitter, 
+  Instagram, 
+  ExternalLink, 
+  Download, 
+  Copy, 
+  Check, 
+  MapPin, 
+  ArrowUpRight,
+  BookOpen,
+  GitBranch,
+  Layers
+} from 'lucide-react';
 import Navigation from '../components/Navigation';
-import HeroSection from '../components/HeroSection';
-import ProjectsGallery from '../components/ProjectsGallery';
-import TechStackSection from '../components/TechStackSection';
-import AnantaShowcase from '../components/AnantaShowcase';
-import ContactFooter from '../components/ContactFooter';
+import { BentoGrid, BentoCard } from '../components/bento';
+import ProjectScreenshot from '../components/bento/ProjectScreenshot';
+import HowIBuild from '../components/HowIBuild';
 import userData from '../../userProfileData.json';
 
 export default function Home() {
   const profileData = userData?.userProfileData;
+  const personalInfo = profileData?.personalInfo || {};
+  const socialLinks = personalInfo?.socialLinks || {};
+  const repos = profileData?.github?.repositories || [];
 
+  // Top featured project and 3 variant projects
+  const featuredProject = repos[0] || {
+    name: "QuantCore",
+    description: "Predicting Indian stock market prices using machine learning algorithms.",
+    url: "https://github.com/Hetk8406/QuantCore",
+    languages: { JavaScript: 79.7, Python: 17.1, CSS: 2.1 }
+  };
+
+  const projectImageLed = repos[1] || {
+    name: "LegalPal",
+    description: "Organization housing the complete full-stack infrastructure for the LAWYER.AI legal assistance platform.",
+    url: "https://github.com/Hetk8406/LegalPal",
+    languages: { JavaScript: 98.9, Python: 0.8 }
+  };
+
+  const projectTextLed = repos[2] || {
+    name: "Finora",
+    description: "Personal finance management and tracking application designed for mobile devices.",
+    url: "https://github.com/Hetk8406/Finora",
+    languages: { Dart: 58.2, "C++": 20.1, CMake: 15.5 }
+  };
+
+  const projectLanguageLed = repos[3] || {
+    name: "RiceLeaf Disease Detection",
+    description: "Deep Learning image classification system identifying crop diseases in rice leaves to aid agricultural diagnostics.",
+    url: "https://github.com/Hetk8406/RiceLeaf-Disease-Detection",
+    languages: { "Jupyter Notebook": 97.2, Python: 2.6 }
+  };
+
+  // Build aggregate GitHub statistics from existing static data (no client-side API calls)
+  const totalRepos = repos.length;
+  const langAggregate = {};
+  repos.forEach((repo) => {
+    if (repo.languages) {
+      Object.entries(repo.languages).forEach(([lang, pct]) => {
+        langAggregate[lang] = (langAggregate[lang] || 0) + pct;
+      });
+    }
+  });
+
+  const totalPoints = Object.values(langAggregate).reduce((a, b) => a + b, 0);
+  const topLanguages = Object.entries(langAggregate)
+    .map(([lang, points]) => ({
+      name: lang,
+      pct: totalPoints > 0 ? ((points / totalPoints) * 100).toFixed(1) : 0,
+    }))
+    .sort((a, b) => b.pct - a.pct)
+    .slice(0, 5);
+
+  const languageColors = {
+    Python: '#3572A5',
+    'Jupyter Notebook': '#DA5B0B',
+    JavaScript: '#F1E05A',
+    Dart: '#00B4AB',
+    HTML: '#E34C26',
+    CSS: '#563D7C',
+    'C++': '#F34B7D',
+    CMake: '#CCC',
+  };
+
+  // State for email clipboard copy
+  const [copied, setCopied] = useState(false);
+  const emailAddress = "hetkikani990@gmail.com";
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(emailAddress);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2200);
+  };
+
+  // Initialize Lenis smooth scroll
   useEffect(() => {
-    // Initialize Lenis smooth scroll
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
     const lenis = new Lenis({
       duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -36,21 +126,886 @@ export default function Home() {
   }, []);
 
   return (
-    <div style={{ background: '#050505', minHeight: '100vh', position: 'relative' }}>
+    <div style={{ background: 'var(--color-base, #13151C)', minHeight: '100vh', position: 'relative' }}>
       <Navigation />
 
-      {/* Anchor targets for navigation links */}
+      {/* Main Anchor */}
       <div id="home" />
-      
-      <HeroSection />
-      
-      <ProjectsGallery userData={profileData} limit={6} />
 
-      <TechStackSection userData={profileData} />
-      
-      <AnantaShowcase />
-      
-      <ContactFooter userData={profileData} />
+      {/* Main Content Area */}
+      <main style={{ padding: '110px 20px 80px 20px', width: '100%', boxSizing: 'border-box' }}>
+        <BentoGrid>
+
+          {/* =================================================================
+              1. Intro Tile (8 cols x 3 rows desktop | 6 cols tablet | 1 col mobile)
+              ================================================================= */}
+          <BentoCard
+            span={{
+              cols: { desktop: 8, tablet: 6, mobile: 1 },
+              rows: { desktop: 3, tablet: 1, mobile: 1 }
+            }}
+            padding="lg"
+            hover="subtle"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              minHeight: '380px'
+            }}
+          >
+            <div>
+              {/* Kicker */}
+              <div
+                className="font-sans"
+                style={{
+                  fontSize: '12px',
+                  fontWeight: '600',
+                  color: 'var(--color-secondary, #5B7B9A)',
+                  letterSpacing: '0.06em',
+                  textTransform: 'uppercase',
+                  marginBottom: '16px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px'
+                }}
+              >
+                <MapPin size={13} />
+                Ahmedabad, India
+              </div>
+
+              {/* Fraunces Headline: Calm single fade-in */}
+              <h1
+                className="font-serif bento-intro-headline"
+                style={{
+                  fontSize: 'clamp(26px, 3.2vw, 42px)',
+                  fontWeight: '300',
+                  lineHeight: '1.22',
+                  letterSpacing: '-0.02em',
+                  color: 'var(--color-text, #EDEAE0)',
+                  marginBottom: '20px',
+                  textAlign: 'left'
+                }}
+              >
+                Building systems that learn. Creating narratives that explore memory, loops, and entropy.
+              </h1>
+
+              {/* Existing bio text from HeroSection.jsx reused unchanged */}
+              <p
+                className="font-sans"
+                style={{
+                  fontSize: '15px',
+                  fontWeight: '400',
+                  lineHeight: '1.65',
+                  color: 'var(--text-secondary, rgba(237, 234, 224, 0.72))',
+                  maxWidth: '680px'
+                }}
+              >
+                Het Kikani crafts high-performance full-stack architectures, integrates predictive machine learning models, and authors sci-fi literature exploring recursive identity and thermodynamic decay.
+              </p>
+            </div>
+
+            {/* Factual Academic Status Line */}
+            <div
+              className="font-sans"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                fontSize: '12.5px',
+                color: 'var(--color-text, #EDEAE0)',
+                background: 'var(--color-raised, #242838)',
+                borderLeft: '2px solid var(--color-accent, #B8862F)',
+                padding: '9px 14px',
+                borderRadius: '0 6px 6px 0',
+                marginTop: '28px',
+                width: 'fit-content',
+                maxWidth: '100%',
+                boxSizing: 'border-box'
+              }}
+            >
+              <span style={{ color: 'var(--color-accent, #B8862F)' }}>•</span>
+              <span>B.Tech CSE (Data Science), currently studying.</span>
+            </div>
+          </BentoCard>
+
+          {/* =================================================================
+              2. Portrait Tile (4 cols x 3 rows desktop | 6 cols tablet | 1 col mobile)
+              ================================================================= */}
+          <BentoCard
+            span={{
+              cols: { desktop: 4, tablet: 6, mobile: 1 },
+              rows: { desktop: 3, tablet: 1, mobile: 1 }
+            }}
+            padding="none"
+            hover="subtle"
+            style={{
+              position: 'relative',
+              minHeight: '380px',
+              display: 'flex',
+              flexDirection: 'column'
+            }}
+          >
+            <img
+              src={personalInfo.profilePicture || "/images/profile.png"}
+              alt={personalInfo.name || "Het Kikani"}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: 'center 20%',
+                display: 'block'
+              }}
+            />
+            {/* Location chip at bottom */}
+            <div
+              style={{
+                position: 'absolute',
+                bottom: '16px',
+                left: '16px',
+                right: '16px',
+                background: 'rgba(19, 21, 28, 0.88)',
+                border: '1px solid var(--border-subtle)',
+                borderRadius: '8px',
+                padding: '8px 12px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                color: 'var(--color-text, #EDEAE0)'
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <MapPin size={13} color="var(--color-secondary, #5B7B9A)" />
+                <span className="font-sans" style={{ fontSize: '12px', fontWeight: '500' }}>
+                  {personalInfo.location || "Ahmedabad, Gujarat, India"}
+                </span>
+              </div>
+              <span className="font-mono" style={{ fontSize: '10.5px', color: 'var(--color-accent, #B8862F)' }}>
+                IN
+              </span>
+            </div>
+          </BentoCard>
+
+          {/* =================================================================
+              3. Now Tile (4 cols x 2 rows desktop | 6 cols tablet | 1 col mobile)
+              ================================================================= */}
+          <BentoCard
+            span={{
+              cols: { desktop: 4, tablet: 6, mobile: 1 },
+              rows: { desktop: 2, tablet: 1, mobile: 1 }
+            }}
+            padding="md"
+            hover="subtle"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between'
+            }}
+          >
+            <div>
+              <div
+                className="font-sans"
+                style={{
+                  fontSize: '11px',
+                  fontWeight: '600',
+                  color: 'var(--color-secondary, #5B7B9A)',
+                  letterSpacing: '0.08em',
+                  fontVariantCaps: 'all-small-caps',
+                  textTransform: 'uppercase',
+                  marginBottom: '12px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px'
+                }}
+              >
+                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--color-accent, #B8862F)' }} />
+                Now
+              </div>
+              <h2
+                className="font-serif"
+                style={{
+                  fontSize: '19px',
+                  fontWeight: '400',
+                  color: 'var(--color-text, #EDEAE0)',
+                  lineHeight: '1.3',
+                  marginBottom: '12px'
+                }}
+              >
+                Current Focus & Projects
+              </h2>
+              <p
+                className="font-sans"
+                style={{
+                  fontSize: '14px',
+                  lineHeight: '1.6',
+                  color: 'var(--text-secondary, rgba(237, 234, 224, 0.72))'
+                }}
+              >
+                Studying CSE (Data Science). Building &#123;&#123;current projects&#125;&#125;.
+              </p>
+            </div>
+
+            <div
+              className="font-mono"
+              style={{
+                fontSize: '11px',
+                color: 'var(--color-text-muted)',
+                borderTop: '1px solid var(--border-subtle)',
+                paddingTop: '10px',
+                marginTop: '16px'
+              }}
+            >
+              Academic Year: 2025 – Present
+            </div>
+          </BentoCard>
+
+          {/* =================================================================
+              4. Featured Project Tile (8 cols x 2 rows desktop | 6 cols tablet | 1 col mobile)
+              ================================================================= */}
+          <BentoCard
+            as="a"
+            href={featuredProject.url || "https://github.com/Hetk8406/QuantCore"}
+            span={{
+              cols: { desktop: 8, tablet: 6, mobile: 1 },
+              rows: { desktop: 2, tablet: 1, mobile: 1 }
+            }}
+            padding="none"
+            hover="border"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: '1.1fr 1fr',
+              alignItems: 'stretch'
+            }}
+            className="bento-featured-grid"
+          >
+            {/* Screenshot side */}
+            <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: '220px', padding: '14px' }}>
+              <ProjectScreenshot
+                repoUrl={featuredProject.url}
+                imagePath={featuredProject.featuredImage}
+                alt={featuredProject.name}
+                fallbackTitle={featuredProject.name}
+                style={{ height: '100%', width: '100%' }}
+              />
+            </div>
+
+            {/* Info side */}
+            <div
+              style={{
+                padding: '24px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between'
+              }}
+            >
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                  <span
+                    className="font-sans"
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: '600',
+                      color: 'var(--color-secondary, #5B7B9A)',
+                      letterSpacing: '0.08em',
+                      fontVariantCaps: 'all-small-caps',
+                      textTransform: 'uppercase'
+                    }}
+                  >
+                    Featured Repository
+                  </span>
+                  <ArrowUpRight size={16} color="var(--color-accent, #B8862F)" />
+                </div>
+
+                <h2
+                  className="font-serif"
+                  style={{
+                    fontSize: '22px',
+                    fontWeight: '400',
+                    color: 'var(--color-text, #EDEAE0)',
+                    lineHeight: '1.2',
+                    marginBottom: '10px'
+                  }}
+                >
+                  {featuredProject.name}
+                </h2>
+
+                <p
+                  className="font-sans"
+                  style={{
+                    fontSize: '13.5px',
+                    lineHeight: '1.55',
+                    color: 'var(--text-secondary, rgba(237, 234, 224, 0.72))',
+                    marginBottom: '16px'
+                  }}
+                >
+                  {featuredProject.description}
+                </p>
+              </div>
+
+              {/* Tech Chips */}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+                {featuredProject.languages &&
+                  Object.keys(featuredProject.languages).slice(0, 3).map((lang) => (
+                    <span
+                      key={lang}
+                      className="font-mono"
+                      style={{
+                        fontSize: '10px',
+                        padding: '3px 8px',
+                        borderRadius: '4px',
+                        background: 'var(--color-raised, #242838)',
+                        color: 'var(--color-text, #EDEAE0)',
+                        border: '1px solid var(--border-subtle)'
+                      }}
+                    >
+                      {lang}
+                    </span>
+                  ))}
+                <span
+                  className="font-sans"
+                  style={{
+                    fontSize: '11px',
+                    color: 'var(--color-accent, #B8862F)',
+                    marginLeft: 'auto',
+                    fontWeight: '500'
+                  }}
+                >
+                  View Code &rarr;
+                </span>
+              </div>
+            </div>
+          </BentoCard>
+
+          {/* =================================================================
+              5. Smaller Project Tile 1: Image-Led (4 cols x 2 rows)
+              ================================================================= */}
+          <BentoCard
+            as="a"
+            href={projectImageLed.url}
+            span={{
+              cols: { desktop: 4, tablet: 6, mobile: 1 },
+              rows: { desktop: 2, tablet: 1, mobile: 1 }
+            }}
+            padding="none"
+            hover="border"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              minHeight: '260px'
+            }}
+          >
+            <div style={{ height: '140px', width: '100%', padding: '12px 12px 0 12px', boxSizing: 'border-box' }}>
+              <ProjectScreenshot
+                repoUrl={projectImageLed.url}
+                imagePath={projectImageLed.featuredImage}
+                alt={projectImageLed.name}
+                fallbackTitle={projectImageLed.name}
+                style={{ height: '100%', width: '100%' }}
+              />
+            </div>
+            <div style={{ padding: '16px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <h3 className="font-serif" style={{ fontSize: '17px', color: 'var(--color-text, #EDEAE0)', fontWeight: '400' }}>
+                  {projectImageLed.name}
+                </h3>
+                <ArrowUpRight size={14} color="var(--color-accent, #B8862F)" />
+              </div>
+              <p className="font-sans" style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: '1.45', marginTop: '4px' }}>
+                {projectImageLed.description}
+              </p>
+            </div>
+          </BentoCard>
+
+          {/* =================================================================
+              6. Smaller Project Tile 2: Text-Led (4 cols x 2 rows)
+              ================================================================= */}
+          <BentoCard
+            as="a"
+            href={projectTextLed.url}
+            span={{
+              cols: { desktop: 4, tablet: 6, mobile: 1 },
+              rows: { desktop: 2, tablet: 1, mobile: 1 }
+            }}
+            padding="md"
+            hover="border"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              minHeight: '260px'
+            }}
+          >
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                <span
+                  className="font-sans"
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: '600',
+                    color: 'var(--color-secondary, #5B7B9A)',
+                    letterSpacing: '0.08em',
+                    fontVariantCaps: 'all-small-caps',
+                    textTransform: 'uppercase'
+                  }}
+                >
+                  Mobile Repository
+                </span>
+                <ArrowUpRight size={14} color="var(--color-accent, #B8862F)" />
+              </div>
+              <h3 className="font-serif" style={{ fontSize: '20px', color: 'var(--color-text, #EDEAE0)', fontWeight: '400', marginBottom: '8px' }}>
+                {projectTextLed.name}
+              </h3>
+              <p className="font-sans" style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: '1.55' }}>
+                {projectTextLed.description}
+              </p>
+            </div>
+
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '16px' }}>
+              {projectTextLed.languages &&
+                Object.keys(projectTextLed.languages).slice(0, 3).map((lang) => (
+                  <span
+                    key={lang}
+                    className="font-mono"
+                    style={{
+                      fontSize: '10px',
+                      padding: '2px 7px',
+                      borderRadius: '4px',
+                      background: 'var(--color-raised, #242838)',
+                      color: 'var(--color-text, #EDEAE0)'
+                    }}
+                  >
+                    {lang}
+                  </span>
+                ))}
+            </div>
+          </BentoCard>
+
+          {/* =================================================================
+              7. Smaller Project Tile 3: Language-Bar Led (4 cols x 2 rows)
+              ================================================================= */}
+          <BentoCard
+            as="a"
+            href={projectLanguageLed.url}
+            span={{
+              cols: { desktop: 4, tablet: 6, mobile: 1 },
+              rows: { desktop: 2, tablet: 1, mobile: 1 }
+            }}
+            padding="md"
+            hover="border"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              minHeight: '260px'
+            }}
+          >
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                <span
+                  className="font-sans"
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: '600',
+                    color: 'var(--color-secondary, #5B7B9A)',
+                    letterSpacing: '0.08em',
+                    fontVariantCaps: 'all-small-caps',
+                    textTransform: 'uppercase'
+                  }}
+                >
+                  Data Science &amp; ML
+                </span>
+                <ArrowUpRight size={14} color="var(--color-accent, #B8862F)" />
+              </div>
+              <h3 className="font-serif" style={{ fontSize: '18px', color: 'var(--color-text, #EDEAE0)', fontWeight: '400', marginBottom: '8px' }}>
+                {projectLanguageLed.name}
+              </h3>
+              <p className="font-sans" style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: '1.45', marginBottom: '14px' }}>
+                {projectLanguageLed.description}
+              </p>
+            </div>
+
+            {/* Language Distribution Bar */}
+            <div>
+              <div style={{ display: 'flex', height: '6px', borderRadius: '3px', overflow: 'hidden', background: 'var(--color-raised, #242838)', marginBottom: '8px' }}>
+                {projectLanguageLed.languages &&
+                  Object.entries(projectLanguageLed.languages).map(([lang, pct]) => (
+                    <div
+                      key={lang}
+                      style={{
+                        width: `${pct}%`,
+                        background: languageColors[lang] || 'var(--color-accent, #B8862F)',
+                        height: '100%'
+                      }}
+                      title={`${lang}: ${pct}%`}
+                    />
+                  ))}
+              </div>
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                {projectLanguageLed.languages &&
+                  Object.entries(projectLanguageLed.languages).slice(0, 2).map(([lang, pct]) => (
+                    <span key={lang} className="font-mono" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
+                      <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: languageColors[lang] || '#888', marginRight: '4px' }} />
+                      {lang} ({pct}%)
+                    </span>
+                  ))}
+              </div>
+            </div>
+          </BentoCard>
+
+          {/* =================================================================
+              8. Books Tile (6 cols x 3 rows desktop | 6 cols tablet | 1 col mobile)
+              ================================================================= */}
+          <BentoCard
+            span={{
+              cols: { desktop: 6, tablet: 6, mobile: 1 },
+              rows: { desktop: 3, tablet: 1, mobile: 1 }
+            }}
+            padding="lg"
+            hover="subtle"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              minHeight: '440px'
+            }}
+          >
+            <div>
+              {/* Header & Link to /books */}
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+                <span
+                  className="font-sans"
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: '600',
+                    color: 'var(--color-accent, #B8862F)',
+                    letterSpacing: '0.08em',
+                    fontVariantCaps: 'all-small-caps',
+                    textTransform: 'uppercase'
+                  }}
+                >
+                  Ananta Duology — Sci-Fi Novels
+                </span>
+                <Link
+                  href="/books"
+                  className="font-sans"
+                  style={{
+                    fontSize: '12px',
+                    color: 'var(--color-accent, #B8862F)',
+                    textDecoration: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    fontWeight: '500'
+                  }}
+                >
+                  View Library <ArrowUpRight size={13} />
+                </Link>
+              </div>
+
+              {/* Overlapping Book Covers */}
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '14px 0 20px', height: '140px' }}>
+                <div style={{ position: 'relative', width: '220px', height: '140px' }}>
+                  <img
+                    src="/images/books/ananta-vol1.png"
+                    alt="Ananta Volume 1"
+                    style={{
+                      position: 'absolute',
+                      left: '20px',
+                      top: '0',
+                      width: '95px',
+                      height: '135px',
+                      objectFit: 'cover',
+                      borderRadius: '4px',
+                      border: '1px solid var(--border-subtle)',
+                      boxShadow: '0 8px 24px rgba(0, 0, 0, 0.6)',
+                      transform: 'rotate(-4deg)',
+                      zIndex: 1
+                    }}
+                  />
+                  <img
+                    src="/images/books/ananta-vol2.png"
+                    alt="Ananta Volume 2"
+                    style={{
+                      position: 'absolute',
+                      left: '85px',
+                      top: '5px',
+                      width: '95px',
+                      height: '135px',
+                      objectFit: 'cover',
+                      borderRadius: '4px',
+                      border: '1px solid var(--border-subtle)',
+                      boxShadow: '0 8px 24px rgba(0, 0, 0, 0.7)',
+                      transform: 'rotate(5deg)',
+                      zIndex: 2
+                    }}
+                  />
+                </div>
+              </div>
+
+              {/* Exact Copy Requested */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginTop: '10px' }}>
+                <div>
+                  <h4 className="font-serif" style={{ fontSize: '15px', color: 'var(--color-text, #EDEAE0)', fontWeight: '400', marginBottom: '2px' }}>
+                    Vol 1, &ldquo;Ananta: The Infinite Cycle&rdquo;
+                  </h4>
+                  <p className="font-sans" style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: '1.5' }}>
+                    &ldquo;A memory is not a recording. It is a fragile reconstruction of what once was.&rdquo; A deep dive into recursive loops, identity containment, and the boundaries of human recollection, where time behaves like an unhandled loop.
+                  </p>
+                </div>
+
+                <div>
+                  <h4 className="font-serif" style={{ fontSize: '15px', color: 'var(--color-text, #EDEAE0)', fontWeight: '400', marginBottom: '2px' }}>
+                    Vol 2, &ldquo;Ananta: The Unwritten Dark&rdquo;
+                  </h4>
+                  <p className="font-sans" style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: '1.5' }}>
+                    &ldquo;At the end of memory erosion lies the silence between code segments.&rdquo; Exploring the edge of memory erosion and the final state of empty information, an existential sci-fi narrative mapping reality onto entropy.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div style={{ marginTop: '16px', borderTop: '1px solid var(--border-subtle)', paddingTop: '12px' }}>
+              <Link
+                href="/books"
+                className="font-sans"
+                style={{
+                  fontSize: '12px',
+                  color: 'var(--color-text, #EDEAE0)',
+                  textDecoration: 'none',
+                  fontWeight: '500'
+                }}
+              >
+                Read preview edition &rarr;
+              </Link>
+            </div>
+          </BentoCard>
+
+          {/* =================================================================
+              9. GitHub Activity Tile (6 cols x 2 rows desktop | 6 cols tablet | 1 col mobile)
+              ================================================================= */}
+          <BentoCard
+            as="a"
+            href={personalInfo?.socialLinks?.github || "https://github.com/Hetk8406"}
+            span={{
+              cols: { desktop: 6, tablet: 6, mobile: 1 },
+              rows: { desktop: 2, tablet: 1, mobile: 1 }
+            }}
+            padding="md"
+            hover="border"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              minHeight: '210px'
+            }}
+          >
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Github size={16} color="var(--color-secondary, #5B7B9A)" />
+                  <span
+                    className="font-sans"
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: '600',
+                      color: 'var(--color-secondary, #5B7B9A)',
+                      letterSpacing: '0.08em',
+                      fontVariantCaps: 'all-small-caps',
+                      textTransform: 'uppercase'
+                    }}
+                  >
+                    GitHub Snapshot (Build-Time Data)
+                  </span>
+                </div>
+                <ArrowUpRight size={14} color="var(--color-accent, #B8862F)" />
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', marginBottom: '12px' }}>
+                <span className="font-serif" style={{ fontSize: '28px', color: 'var(--color-text, #EDEAE0)', fontWeight: '400' }}>
+                  {totalRepos}
+                </span>
+                <span className="font-sans" style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
+                  Public Repositories Documented
+                </span>
+              </div>
+
+              {/* Language Breakdown Bar */}
+              <div style={{ display: 'flex', height: '6px', borderRadius: '3px', overflow: 'hidden', background: 'var(--color-raised, #242838)', marginBottom: '8px' }}>
+                {topLanguages.map((item) => (
+                  <div
+                    key={item.name}
+                    style={{
+                      width: `${item.pct}%`,
+                      background: languageColors[item.name] || 'var(--color-secondary, #5B7B9A)',
+                      height: '100%'
+                    }}
+                    title={`${item.name}: ${item.pct}%`}
+                  />
+                ))}
+              </div>
+
+              {/* Language Chips */}
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                {topLanguages.map((item) => (
+                  <span key={item.name} className="font-mono" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
+                    <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: languageColors[item.name] || '#888', marginRight: '4px' }} />
+                    {item.name} {item.pct}%
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="font-sans" style={{ fontSize: '11.5px', color: 'var(--color-secondary, #5B7B9A)', marginTop: '12px' }}>
+              Recently committed: {repos.slice(0, 3).map(r => r.name).join(', ')}
+            </div>
+          </BentoCard>
+
+          {/* =================================================================
+              10. How I Build Tile (6 cols x 2 rows desktop | 6 cols tablet | 1 col mobile)
+              ================================================================= */}
+          <BentoCard
+            span={{
+              cols: { desktop: 6, tablet: 6, mobile: 1 },
+              rows: { desktop: 2, tablet: 1, mobile: 1 }
+            }}
+            padding="md"
+            hover="subtle"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              minHeight: '260px'
+            }}
+          >
+            <HowIBuild variant="compact" />
+          </BentoCard>
+
+          {/* =================================================================
+              11. Contact Tile (12 cols x 1 row desktop | 6 cols tablet | 1 col mobile)
+              ================================================================= */}
+          <BentoCard
+            span={{
+              cols: { desktop: 12, tablet: 6, mobile: 1 },
+              rows: { desktop: 1, tablet: 1, mobile: 1 }
+            }}
+            padding="md"
+            hover="subtle"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '16px'
+            }}
+          >
+            {/* Left: Email Copy Button */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="font-sans bento-contact-btn"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  background: copied ? 'var(--color-raised, #242838)' : 'transparent',
+                  border: '1px solid var(--border-strong)',
+                  borderRadius: '6px',
+                  padding: '9px 16px',
+                  color: 'var(--color-text, #EDEAE0)',
+                  fontSize: '13px',
+                  fontWeight: '500',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease'
+                }}
+              >
+                {copied ? <Check size={14} color="var(--color-accent, #B8862F)" /> : <Copy size={14} />}
+                <span>{copied ? "Email copied to clipboard" : emailAddress}</span>
+              </button>
+
+              {/* Resume download */}
+              <a
+                href="/Het_Kikani_Resume.pdf"
+                download
+                className="font-sans bento-contact-btn"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  background: 'transparent',
+                  border: '1px solid var(--border-subtle)',
+                  borderRadius: '6px',
+                  padding: '9px 16px',
+                  color: 'var(--color-text, #EDEAE0)',
+                  fontSize: '13px',
+                  fontWeight: '500',
+                  textDecoration: 'none',
+                  transition: 'all 0.2s ease'
+                }}
+              >
+                <Download size={14} />
+                <span>Download Resume</span>
+              </a>
+            </div>
+
+            {/* Right: Social Links Icons */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              {[
+                { name: 'GitHub', icon: <Github size={15} />, url: socialLinks?.github || "https://github.com/Hetk8406" },
+                { name: 'LinkedIn', icon: <Linkedin size={15} />, url: socialLinks?.linkedin },
+                { name: 'Twitter', icon: <Twitter size={15} />, url: socialLinks?.twitter },
+                { name: 'Instagram', icon: <Instagram size={15} />, url: socialLinks?.instagram }
+              ].map((item) => (
+                <a
+                  key={item.name}
+                  href={item.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  title={item.name}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    width: '36px',
+                    height: '36px',
+                    borderRadius: '8px',
+                    border: '1px solid var(--border-subtle)',
+                    background: 'var(--color-raised, #242838)',
+                    color: 'var(--color-secondary, #5B7B9A)',
+                    textDecoration: 'none',
+                    transition: 'all 0.2s ease'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.color = 'var(--color-text, #EDEAE0)';
+                    e.currentTarget.style.borderColor = 'var(--color-accent, #B8862F)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.color = 'var(--color-secondary, #5B7B9A)';
+                    e.currentTarget.style.borderColor = 'var(--border-subtle)';
+                  }}
+                >
+                  {item.icon}
+                </a>
+              ))}
+            </div>
+          </BentoCard>
+
+        </BentoGrid>
+      </main>
+
+      {/* Responsive Inline Tweak Rules */}
+      <style>{`
+        .bento-contact-btn:hover {
+          border-color: var(--color-accent, #B8862F) !important;
+          color: var(--color-text, #EDEAE0) !important;
+        }
+
+        @media (max-width: 868px) {
+          .bento-featured-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Eye, Download, X, ArrowLeft, ArrowRight, BookOpen, Clock, FileText, Globe } from 'lucide-react';
 import Link from 'next/link';
 import WordReveal from './WordReveal';
+import { BentoGrid, BentoCard } from './bento';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -120,108 +121,167 @@ const AnantaShowcase = ({ limit }) => {
           </p>
         </div>
 
-        <div
-          ref={booksGridRef}
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(2, 1fr)',
-            gap: '48px',
-            maxWidth: '1000px',
-            margin: '0 auto'
-          }}
-          className="books-duology-grid"
-        >
+        <BentoGrid ref={booksGridRef} style={{ maxWidth: '1100px', margin: '0 auto' }}>
           {books.slice(0, limit || books.length).map((book, idx) => (
-            <div
-              key={idx}
-              className="surface-card book-entry-card"
-              onClick={() => setSelectedBook(book)}
+            <BentoCard
+              key={book.id}
+              span={{
+                cols: { desktop: 6, tablet: 6, mobile: 1 },
+                rows: { desktop: 1, tablet: 1, mobile: 1 }
+              }}
+              padding="lg"
+              hover="border"
+              className="book-entry-card"
               style={{
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '24px',
-                alignItems: 'stretch',
-                cursor: 'pointer',
-                background: 'var(--color-panel, #1C1F2B)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: '6px',
-                padding: '28px',
+                justifyContent: 'space-between',
                 opacity: 0,
-                transition: 'border-color 0.3s ease, transform 0.3s ease'
+                minHeight: '440px'
               }}
             >
-              {/* Cover Showcase Container */}
-              <div style={{
-                height: '340px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                borderRadius: '4px',
-                background: '#0a0a0c',
-                border: '1px solid var(--border-subtle)',
-                padding: '20px',
-                boxShadow: 'inset 0 4px 20px rgba(0,0,0,0.8)',
-                zIndex: 2,
-                overflow: 'hidden',
-                position: 'relative'
-              }} className="book-cover-showcase">
-                {book.coverImage ? (
+              <div>
+                {/* Volume Tag */}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
+                  <span
+                    className="font-sans"
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      color: 'var(--color-accent, #B8862F)',
+                      letterSpacing: '0.08em',
+                      fontVariantCaps: 'all-small-caps',
+                      textTransform: 'uppercase'
+                    }}
+                  >
+                    {book.volume} • Book {book.id}
+                  </span>
+                  <span
+                    className="font-sans"
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      color: 'var(--color-secondary, #5B7B9A)',
+                      letterSpacing: '0.08em',
+                      fontVariantCaps: 'all-small-caps',
+                      textTransform: 'uppercase'
+                    }}
+                  >
+                    {book.pages} Pages
+                  </span>
+                </div>
+
+                {/* Book Cover Area */}
+                <div style={{
+                  height: '240px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  borderRadius: '12px',
+                  background: 'var(--color-base, #13151C)',
+                  border: '1px solid var(--border-subtle)',
+                  padding: '16px',
+                  marginBottom: '20px',
+                  position: 'relative',
+                  overflow: 'hidden'
+                }}>
                   <img
                     src={`/images/books/${book.coverImage}`}
                     alt={book.title}
                     style={{
-                      width: '100%',
                       height: '100%',
+                      maxWidth: '160px',
                       objectFit: 'contain',
-                      objectPosition: 'center',
-                      display: 'block',
-                      transition: 'transform 0.4s ease'
+                      borderRadius: '4px',
+                      boxShadow: '0 12px 28px rgba(0,0,0,0.6)',
+                      display: 'block'
                     }}
-                    className="book-card-cover-img"
                   />
-                ) : (
-                  <div style={{
-                    width: '180px',
-                    height: '260px',
-                    background: '#0C0C0F',
-                    borderRadius: '4px',
-                    border: '1px solid rgba(255,255,255,0.06)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '12px'
-                  }}>
-                    <span style={{ fontSize: '14px', fontFamily: 'Syne', fontWeight: 'bold', color: '#EAEAEA', letterSpacing: '2px' }}>ANANTA</span>
-                    <span className="font-mono" style={{ fontSize: '8px', color: '#9CA3AF', letterSpacing: '1px' }}>
-                      {book.title.split(': ')[1]?.toUpperCase() || book.title.toUpperCase()}
-                    </span>
-                  </div>
-                )}
+                </div>
+
+                {/* Title & One-line Tagline */}
+                <h3 className="font-serif" style={{ fontSize: '22px', fontWeight: '400', color: 'var(--color-text, #EDEAE0)', marginBottom: '8px' }}>
+                  {book.title}
+                </h3>
+                <p className="font-serif" style={{ fontStyle: 'italic', color: 'var(--color-accent, #B8862F)', fontSize: '13.5px', lineHeight: '1.5', marginBottom: '12px' }}>
+                  &ldquo;{book.tagline}&rdquo;
+                </p>
+                <p className="font-sans" style={{ color: 'var(--text-secondary)', fontSize: '13px', lineHeight: '1.6', margin: 0 }}>
+                  {book.description}
+                </p>
               </div>
 
-              {/* Text Info */}
-              <div style={{ flex: 1, display: 'flex', flexDirection: 'column', zIndex: 2 }}>
-                <div>
-                  <span className="font-sans" style={{ fontSize: '11px', fontWeight: '500', color: 'var(--color-accent, #B8862F)', letterSpacing: '0.04em', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
-                    {book.volume} • BOOK {book.id} OF DUOLOGY
-                  </span>
-                  <h3 className="font-serif" style={{ fontSize: '22px', fontWeight: '400', marginBottom: '12px', color: 'var(--color-text, #EDEAE0)' }}>
-                    {book.title}
-                  </h3>
-                  <p className="font-serif" style={{ color: 'rgba(237, 234, 224, 0.75)', fontSize: '14px', lineHeight: '1.6', marginBottom: '24px', fontWeight: '300' }}>
-                    {book.description}
-                  </p>
-                </div>
-                
-                {/* Visual Action Indicator */}
-                <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--color-accent, #B8862F)', fontFamily: 'Instrument Sans, sans-serif', fontSize: '12px', fontWeight: '500' }}>
-                  <span>Explore Publication Details</span>
-                </div>
+              {/* Action Buttons: Read preview & Publication Details */}
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+                marginTop: '24px',
+                paddingTop: '16px',
+                borderTop: '1px solid var(--border-subtle)'
+              }}>
+                <button
+                  type="button"
+                  onClick={() => setReadingBook(book)}
+                  className="font-sans"
+                  style={{
+                    flex: 1,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px',
+                    padding: '10px 18px',
+                    borderRadius: '6px',
+                    background: 'var(--color-text, #EDEAE0)',
+                    color: 'var(--color-base, #13151C)',
+                    fontSize: '12px',
+                    fontWeight: '600',
+                    border: 'none',
+                    cursor: 'pointer',
+                    transition: 'opacity 0.2s'
+                  }}
+                  onMouseEnter={(e) => e.currentTarget.style.opacity = '0.9'}
+                  onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
+                >
+                  <BookOpen size={13} />
+                  <span>Read Preview</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedBook(book)}
+                  className="font-sans"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px',
+                    padding: '10px 16px',
+                    borderRadius: '6px',
+                    background: 'transparent',
+                    border: '1px solid var(--border-strong)',
+                    color: 'var(--color-text, #EDEAE0)',
+                    fontSize: '12px',
+                    fontWeight: '500',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--color-accent, #B8862F)';
+                    e.currentTarget.style.color = 'var(--color-accent, #B8862F)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--border-strong)';
+                    e.currentTarget.style.color = 'var(--color-text, #EDEAE0)';
+                  }}
+                >
+                  <FileText size={13} />
+                  <span>Synopsis</span>
+                </button>
               </div>
-            </div>
+            </BentoCard>
           ))}
-        </div>
+        </BentoGrid>
 
         {limit && books.length > limit && (
           <div style={{ textAlign: 'center', marginTop: '56px' }}>
@@ -349,7 +409,19 @@ const AnantaShowcase = ({ limit }) => {
                     borderRadius: '4px',
                     padding: '16px 20px'
                   }}>
-                    <span className="font-mono" style={{ fontSize: '9px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '2px' }}>
+                    <span
+                      className="font-sans"
+                      style={{
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        color: 'var(--color-secondary, #5B7B9A)',
+                        letterSpacing: '0.08em',
+                        fontVariantCaps: 'all-small-caps',
+                        textTransform: 'uppercase',
+                        marginBottom: '4px',
+                        display: 'block'
+                      }}
+                    >
                       Publication Information
                     </span>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: 'var(--text-secondary)' }}>
@@ -374,11 +446,39 @@ const AnantaShowcase = ({ limit }) => {
                     {/* Header: Title and Badges */}
                     <div>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
-                        <span className="font-mono" style={{ fontSize: '9px', background: 'rgba(255,255,255,0.02)', border: '1px solid var(--border-strong)', borderRadius: '4px', padding: '2px 8px', color: 'var(--text-primary)', textTransform: 'uppercase', letterSpacing: '1px' }}>
+                        <span
+                          className="font-sans"
+                          style={{
+                            fontSize: '11px',
+                            fontWeight: 600,
+                            background: 'rgba(255,255,255,0.03)',
+                            border: '1px solid var(--border-subtle)',
+                            borderRadius: '4px',
+                            padding: '3px 8px',
+                            color: 'var(--color-accent, #B8862F)',
+                            letterSpacing: '0.06em',
+                            fontVariantCaps: 'all-small-caps',
+                            textTransform: 'uppercase'
+                          }}
+                        >
                           Book {selectedBook.id} of the Ananta Duology
                         </span>
                         {selectedBook.genres.map((g, idx) => (
-                          <span key={idx} className="font-mono" style={{ fontSize: '9px', background: 'rgba(255,255,255,0.01)', border: '1px solid var(--border-subtle)', borderRadius: '4px', padding: '2px 8px', color: 'var(--text-muted)' }}>
+                          <span
+                            key={idx}
+                            className="font-sans"
+                            style={{
+                              fontSize: '11px',
+                              background: 'rgba(255,255,255,0.02)',
+                              border: '1px solid var(--border-subtle)',
+                              borderRadius: '4px',
+                              padding: '3px 8px',
+                              color: 'var(--text-muted)',
+                              fontVariantCaps: 'all-small-caps',
+                              letterSpacing: '0.06em',
+                              textTransform: 'uppercase'
+                            }}
+                          >
                             {g}
                           </span>
                         ))}
@@ -386,15 +486,26 @@ const AnantaShowcase = ({ limit }) => {
                       <h2 className="font-heading" style={{ fontSize: '38px', lineHeight: '1.1', color: 'var(--text-primary)' }}>
                         {selectedBook.title}
                       </h2>
-                      <p className="font-mono" style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '8px', borderLeft: '2px solid var(--border-strong)', paddingLeft: '12px', fontStyle: 'italic' }}>
+                      <p className="font-sans" style={{ fontSize: '14px', color: 'var(--text-muted)', marginTop: '8px', borderLeft: '2px solid var(--color-accent, #B8862F)', paddingLeft: '12px', fontStyle: 'italic' }}>
                         &ldquo;{selectedBook.tagline}&rdquo;
                       </p>
                     </div>
 
                     {/* About Book Synopsis */}
                     <div>
-                      <h4 className="font-mono" style={{ fontSize: '10px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '10px' }}>
-                        Synopsis / Overview
+                      <h4
+                        className="font-sans"
+                        style={{
+                          fontSize: '11px',
+                          fontWeight: 600,
+                          color: 'var(--color-secondary, #5B7B9A)',
+                          letterSpacing: '0.08em',
+                          fontVariantCaps: 'all-small-caps',
+                          textTransform: 'uppercase',
+                          marginBottom: '8px'
+                        }}
+                      >
+                        Synopsis &amp; Overview
                       </h4>
                       <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: '1.7', margin: 0, fontWeight: '300', maxWidth: '620px' }}>
                         {selectedBook.description} Additional chapters explore recursive frameworks, temporal erosion, and the systemic deletion of cognitive identity across loops.
@@ -403,8 +514,19 @@ const AnantaShowcase = ({ limit }) => {
 
                     {/* Themes and Concepts chips */}
                     <div>
-                      <h4 className="font-mono" style={{ fontSize: '10px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '12px' }}>
-                        Themes & Core Concepts
+                      <h4
+                        className="font-sans"
+                        style={{
+                          fontSize: '11px',
+                          fontWeight: 600,
+                          color: 'var(--color-secondary, #5B7B9A)',
+                          letterSpacing: '0.08em',
+                          fontVariantCaps: 'all-small-caps',
+                          textTransform: 'uppercase',
+                          marginBottom: '10px'
+                        }}
+                      >
+                        Themes &amp; Core Concepts
                       </h4>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                         {selectedBook.themes.map((theme, idx) => (
@@ -617,8 +739,19 @@ const AnantaShowcase = ({ limit }) => {
                   }}
                 />
                 <div>
-                  <span className="font-mono" style={{ fontSize: '9px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1.5px', display: 'block' }}>
-                    {readingBook.volume} // SYSTEM READER
+                  <span
+                    className="font-sans"
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      color: 'var(--color-accent, #B8862F)',
+                      letterSpacing: '0.08em',
+                      fontVariantCaps: 'all-small-caps',
+                      textTransform: 'uppercase',
+                      display: 'block'
+                    }}
+                  >
+                    {readingBook.volume} — Reader Preview
                   </span>
                   <h3 className="font-heading" style={{ fontSize: '15px', margin: 0, color: 'var(--text-primary)' }}>
                     {readingBook.title}

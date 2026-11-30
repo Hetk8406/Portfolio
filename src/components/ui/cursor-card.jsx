@@ -1,8 +1,12 @@
-"use client";;
-import React, { useState, useEffect } from "react";
+"use client";
+import React, { useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { motion, useMotionValue, useSpring, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+
+const emptySubscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 export function CursorCard({
   children,
@@ -12,7 +16,7 @@ export function CursorCard({
   className
 }) {
   const [isHovered, setIsHovered] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -20,10 +24,6 @@ export function CursorCard({
   const springConfig = { damping: 25, stiffness: 300 };
   const springX = useSpring(x, springConfig);
   const springY = useSpring(y, springConfig);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const handleMouseMove = (e) => {
     x.set(e.clientX - 120); // Center horizontally (width 240 / 2)

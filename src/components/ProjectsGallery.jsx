@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from
 import { Github, Globe, X, ExternalLink, Cpu, Layers } from 'lucide-react';
 import Link from 'next/link';
 import WordReveal from './WordReveal';
+import { BentoGrid, BentoCard } from './bento';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -422,30 +423,32 @@ const ProjectsGallery = ({ userData, limit }) => {
           </p>
         </div>
 
-        {/* Project Bifurcation Filters (Hide on homepage summary) */}
+        {/* Project Bifurcation Filters (Simple Text-Tab Row) */}
         {!limit && (
           <div style={{
             display: 'flex',
             justifyContent: 'center',
-            gap: '12px',
+            gap: '24px',
             flexWrap: 'wrap',
-            marginBottom: '56px'
+            marginBottom: '48px',
+            borderBottom: '1px solid var(--border-subtle)',
+            paddingBottom: '16px'
           }}>
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
                 style={{
-                  padding: '8px 16px',
-                  borderRadius: '4px',
-                  border: activeCategory === cat ? '1px solid var(--border-strong)' : '1px solid var(--border-subtle)',
-                  background: activeCategory === cat ? 'var(--bg-dark-800)' : 'rgba(255, 255, 255, 0.01)',
-                  color: activeCategory === cat ? 'var(--text-primary)' : 'var(--text-secondary)',
-                  fontFamily: 'JetBrains Mono, monospace',
-                  fontSize: '11px',
-                  fontWeight: '500',
+                  padding: '6px 0',
+                  border: 'none',
+                  borderBottom: activeCategory === cat ? '2px solid var(--color-accent, #B8862F)' : '2px solid transparent',
+                  background: 'transparent',
+                  color: activeCategory === cat ? 'var(--text-primary)' : 'var(--text-muted)',
+                  fontFamily: 'Instrument Sans, sans-serif',
+                  fontSize: '13px',
+                  fontWeight: activeCategory === cat ? '600' : '400',
                   cursor: 'pointer',
-                  transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
+                  transition: 'all 0.2s ease'
                 }}
               >
                 {cat}
@@ -525,24 +528,42 @@ const ProjectsGallery = ({ userData, limit }) => {
           </div>
         ) : (
           <>
-            <div
-              ref={projectsGridRef}
-              key={activeCategory}
-              style={{
-                display: 'grid',
-                gap: '32px'
-              }}
-              className="projects-grid"
-            >
-              {displayedProjects.map((project) => (
-                <div key={project.name} className="project-entry-card" style={{ opacity: 0 }}>
-                  <ProjectCard
-                    project={project}
-                    onClick={() => setActiveProject(project)}
-                  />
-                </div>
-              ))}
-            </div>
+            <BentoGrid key={activeCategory} ref={projectsGridRef}>
+              {displayedProjects.map((project, idx) => {
+                // Varied tile spans: first project large (8 cols x 2 rows), then alternating small (4 cols) and medium (6 cols / 8 cols)
+                let spanConfig;
+                if (idx === 0) {
+                  spanConfig = { cols: { desktop: 8, tablet: 6, mobile: 1 }, rows: { desktop: 2, tablet: 1, mobile: 1 } };
+                } else if (idx === 1) {
+                  spanConfig = { cols: { desktop: 4, tablet: 6, mobile: 1 }, rows: { desktop: 2, tablet: 1, mobile: 1 } };
+                } else if (idx % 3 === 2) {
+                  spanConfig = { cols: { desktop: 4, tablet: 6, mobile: 1 }, rows: { desktop: 1, tablet: 1, mobile: 1 } };
+                } else if (idx % 3 === 0) {
+                  spanConfig = { cols: { desktop: 4, tablet: 6, mobile: 1 }, rows: { desktop: 1, tablet: 1, mobile: 1 } };
+                } else {
+                  spanConfig = { cols: { desktop: 4, tablet: 6, mobile: 1 }, rows: { desktop: 1, tablet: 1, mobile: 1 } };
+                }
+
+                return (
+                  <div key={project.name} className="project-entry-card" style={{ opacity: 0, height: '100%' }}>
+                    <BentoCard
+                      span={spanConfig}
+                      padding="none"
+                      hover="border"
+                      as="button"
+                      onClick={() => setActiveProject(project)}
+                      style={{ height: '100%', width: '100%' }}
+                    >
+                      <ProjectCard
+                        project={project}
+                        isLarge={idx === 0}
+                        onClick={() => setActiveProject(project)}
+                      />
+                    </BentoCard>
+                  </div>
+                );
+              })}
+            </BentoGrid>
             
             {/* Dynamic Empty State for filters */}
             {displayedProjects.length === 0 && (
@@ -699,103 +720,41 @@ const getProjectCaseStudyDetails = (name) => {
   };
 };
 
-// Project Card with Vengeance UI Cursor Proximity Motion
-const ProjectCard = ({ project, onClick }) => {
+// Project Card formatted cleanly inside BentoCard
+const ProjectCard = ({ project, isLarge, onClick }) => {
   const [imgError, setImgError] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const cardRef = useRef(null);
-
   const details = project.mock;
-  const hasImage = details.image && !imgError;
-
-  // Cursor proximity spring motion values (subtle 3D tilt & magnetic pull)
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const springConfig = { stiffness: 240, damping: 22 };
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [3.5, -3.5]), springConfig);
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-3.5, 3.5]), springConfig);
-  const moveX = useSpring(useTransform(mouseX, [-0.5, 0.5], [-4, 4]), springConfig);
-  const moveY = useSpring(useTransform(mouseY, [-0.5, 0.5], [-4, 4]), springConfig);
-
-  const handleMouseMove = (e) => {
-    if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) return;
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const xPct = (e.clientX - rect.left) / rect.width - 0.5;
-    const yPct = (e.clientY - rect.top) / rect.height - 0.5;
-    mouseX.set(xPct);
-    mouseY.set(yPct);
-  };
-
-  const handleMouseLeave = () => {
-    setIsHovered(false);
-    mouseX.set(0);
-    mouseY.set(0);
-  };
 
   return (
-    <motion.div
-      ref={cardRef}
-      variants={{
-        hidden: { opacity: 0, y: 30, scale: 0.98 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
-        }
-      }}
+    <div
       onClick={onClick}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
       style={{
-        textDecoration: 'none',
-        color: 'inherit',
-        display: 'block',
-        cursor: 'pointer',
-        perspective: 1000
+        display: isLarge ? 'grid' : 'flex',
+        gridTemplateColumns: isLarge ? '1.1fr 1fr' : undefined,
+        flexDirection: isLarge ? undefined : 'column',
+        justifyContent: 'space-between',
+        width: '100%',
+        height: '100%',
+        boxSizing: 'border-box'
       }}
+      className={isLarge ? "bento-large-project-inner" : undefined}
     >
-      <motion.div
-        className="surface-card"
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '16px',
-          padding: '24px',
-          height: '100%',
-          position: 'relative',
-          background: 'var(--color-panel, #1C1F2B)',
-          border: '1px solid var(--border-subtle)',
-          borderRadius: '6px',
-          rotateX,
-          rotateY,
-          x: moveX,
-          y: moveY,
-          transformStyle: 'preserve-3d'
-        }}
-        whileHover={{ borderColor: 'var(--color-secondary, #5B7B9A)' }}
-        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      >
-        {/* Project Image Area with Smooth Zoom */}
-        <div style={{
-          height: '160px',
-          background: 'var(--color-base, #13151C)',
-          borderRadius: '4px',
-          border: '1px solid var(--border-subtle)',
-          overflow: 'hidden',
-          zIndex: 2,
-          position: 'relative'
-        }}>
+      {/* Project Image Area */}
+      <div style={{
+        height: isLarge ? '100%' : '170px',
+        minHeight: isLarge ? '260px' : '170px',
+        background: 'var(--color-base, #13151C)',
+        overflow: 'hidden',
+        position: 'relative',
+        padding: isLarge ? '16px' : '14px 14px 0 14px',
+        boxSizing: 'border-box'
+      }}>
+        <div style={{ width: '100%', height: '100%', borderRadius: '12px', overflow: 'hidden' }}>
           <ProjectImage
             imagePath={details.image}
             repoUrl={project.url}
             alt={project.name}
             onError={() => setImgError(true)}
-            animate={{ scale: isHovered ? 1.04 : 1 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             style={{
               width: '100%',
               height: '100%',
@@ -805,97 +764,93 @@ const ProjectCard = ({ project, onClick }) => {
             }}
           />
         </div>
+      </div>
 
-        {/* Metadata Role & Domain Tags */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', zIndex: 2 }}>
-          <span className="font-sans" style={{ fontSize: '11px', color: 'var(--color-text-muted)', letterSpacing: '0.02em' }}>
-            {project.role || "Developer"}
-          </span>
-          <span className="font-sans" style={{ fontSize: '11px', fontWeight: '500', color: 'var(--color-secondary, #5B7B9A)', background: 'rgba(91, 123, 154, 0.08)', border: '1px solid rgba(91, 123, 154, 0.2)', borderRadius: '4px', padding: '2px 8px' }}>
-            {project.category}
-          </span>
+      {/* Content Area */}
+      <div style={{
+        padding: isLarge ? '28px' : '20px',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        flex: 1,
+        gap: '14px',
+        boxSizing: 'border-box'
+      }}>
+        <div>
+          {/* Metadata Role & Domain Tags */}
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+            <span
+              className="font-sans"
+              style={{
+                fontSize: '11px',
+                fontWeight: 600,
+                color: 'var(--color-secondary, #5B7B9A)',
+                textTransform: 'uppercase',
+                letterSpacing: '0.08em',
+                fontVariantCaps: 'all-small-caps'
+              }}
+            >
+              {project.category}
+            </span>
+            <span className="font-sans" style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>
+              {project.role || "Developer"}
+            </span>
+          </div>
+
+          <h3 className="font-serif" style={{ fontSize: isLarge ? '24px' : '19px', fontWeight: '400', marginBottom: '8px', color: 'var(--color-text, #EDEAE0)', lineHeight: '1.25' }}>
+            {project.name}
+          </h3>
+          <p style={{
+            color: 'var(--text-secondary)',
+            fontSize: '13px',
+            lineHeight: '1.55',
+            margin: 0,
+            fontWeight: '300',
+            display: '-webkit-box',
+            WebkitLineClamp: isLarge ? 4 : 2,
+            WebkitBoxOrient: 'vertical',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis'
+          }}>
+            {details.impact}
+          </p>
         </div>
 
-        {/* Case Study Summary */}
-        <div style={{ flex: 1, zIndex: 2, display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          <div>
-            <h3 className="font-sans" style={{ fontSize: '18px', fontWeight: '500', marginBottom: '8px', color: 'var(--color-text, #EDEAE0)' }}>
-              {project.name}
-            </h3>
-            <p style={{
-              color: 'var(--text-secondary)',
-              fontSize: '13px',
-              lineHeight: '1.6',
-              margin: 0,
-              fontWeight: '300',
-              display: '-webkit-box',
-              WebkitLineClamp: 2,
-              WebkitBoxOrient: 'vertical',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis'
-            }}>
-              {details.impact}
-            </p>
+        {/* Technologies & Trigger */}
+        <div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '12px' }}>
+            {project.languages && Object.keys(project.languages).slice(0, 3).map((lang, lIdx) => (
+              <span
+                key={`lang-${lIdx}`}
+                className="font-mono"
+                style={{
+                  fontSize: '9.5px',
+                  background: 'var(--color-raised, #242838)',
+                  padding: '2px 7px',
+                  borderRadius: '4px',
+                  color: 'var(--text-secondary)'
+                }}
+              >
+                {lang}
+              </span>
+            ))}
+          </div>
+
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            borderTop: '1px solid var(--border-subtle)',
+            paddingTop: '10px'
+          }}>
+            <span className="font-mono" style={{ fontSize: '11px', color: 'var(--color-accent, #B8862F)', fontWeight: '500' }}>
+              Case details &rarr;
+            </span>
+            <ExternalLink size={13} color="var(--color-accent, #B8862F)" />
           </div>
         </div>
-
-        {/* Case Study Technologies */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', zIndex: 2 }}>
-          {project.languages && Object.keys(project.languages).slice(0, 3).map((lang, lIdx) => (
-            <span
-              key={`lang-${lIdx}`}
-              className="font-mono"
-              style={{
-                fontSize: '9px',
-                background: 'rgba(255, 255, 255, 0.01)',
-                border: '1px solid var(--border-strong)',
-                borderRadius: '4px',
-                padding: '2px 8px',
-                color: 'var(--text-secondary)'
-              }}
-            >
-              {lang}
-            </span>
-          ))}
-          {details.tags.slice(0, 2).map((tag, tIdx) => (
-            <span
-              key={tIdx}
-              className="font-mono"
-              style={{
-                fontSize: '9px',
-                background: 'rgba(255, 255, 255, 0.01)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: '4px',
-                padding: '2px 8px',
-                color: 'var(--text-muted)'
-              }}
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        {/* Case Study Action Button */}
-        <div style={{ marginTop: 'auto', paddingTop: '12px', borderTop: '1px solid var(--border-subtle)', zIndex: 2 }}>
-          <button style={{
-            width: '100%',
-            padding: '10px',
-            borderRadius: '4px',
-            border: '1px solid var(--border-strong)',
-            background: 'transparent',
-            color: 'var(--text-primary)',
-            fontSize: '10.5px',
-            fontFamily: 'JetBrains Mono, monospace',
-            textTransform: 'uppercase',
-            letterSpacing: '1px',
-            cursor: 'pointer',
-            transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
-          }}>
-            Explore Case Study &rarr;
-          </button>
-        </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 };
 
@@ -905,6 +860,7 @@ const ProjectDetailModal = ({ project, onClose }) => {
   const hasScreenshots = details.screenshots && details.screenshots.length > 0;
   const caseStudy = getProjectCaseStudyDetails(project.name);
 
+  const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'specs' | 'screenshots'
   const [activeImageIndex, setActiveImageIndex] = useState(null);
 
   // Keyboard navigation for Lightbox
@@ -933,8 +889,7 @@ const ProjectDetailModal = ({ project, onClose }) => {
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(5, 5, 5, 0.96)',
-        backdropFilter: 'blur(8px)',
+        background: 'rgba(5, 5, 5, 0.88)',
         zIndex: 1100,
         display: 'flex',
         alignItems: 'center',
@@ -945,163 +900,263 @@ const ProjectDetailModal = ({ project, onClose }) => {
     >
       <motion.div
         data-lenis-prevent
-        initial={{ y: 30, opacity: 0, scale: 0.98 }}
-        animate={{ y: 0, opacity: 1, scale: 1 }}
-        exit={{ y: 30, opacity: 0, scale: 0.98 }}
-        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        initial={{ y: 20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        exit={{ y: 20, opacity: 0 }}
+        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
         style={{
           width: '100%',
-          maxWidth: '1100px',
-          maxHeight: '90vh',
-          background: 'var(--bg-dark-900)',
-          border: '1px solid var(--border-strong)',
-          borderRadius: '8px',
-          boxShadow: '0 20px 50px rgba(0,0,0,0.7)',
+          maxWidth: '880px',
+          maxHeight: '88vh',
+          background: 'var(--color-panel, #1C1F2B)',
+          border: '1px solid var(--border-subtle)',
+          borderRadius: 'var(--radius-bento, 20px)',
           overflowY: 'auto',
-          position: 'relative'
+          position: 'relative',
+          display: 'flex',
+          flexDirection: 'column'
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close Button */}
-        <button
-          onClick={onClose}
-          style={{
-            position: 'absolute',
-            top: '20px',
-            right: '20px',
-            background: 'rgba(239, 68, 68, 0.1)',
-            border: '1px solid rgba(239, 68, 68, 0.3)',
-            color: '#ef4444',
-            padding: '8px',
-            borderRadius: '4px',
-            cursor: 'pointer',
-            zIndex: 10,
-            transition: 'all 0.2s ease-in-out'
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background = '#ef4444';
-            e.currentTarget.style.color = '#ffffff';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = 'rgba(239, 68, 68, 0.1)';
-            e.currentTarget.style.color = '#ef4444';
-          }}
-        >
-          <X size={16} />
-        </button>
-
-        {/* Cover Image Block */}
+        {/* Header Bar */}
         <div style={{
-          height: '300px',
-          position: 'relative',
-          background: 'var(--bg-dark-950)',
-          overflow: 'hidden'
+          padding: '24px 28px',
+          borderBottom: '1px solid var(--border-subtle)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          position: 'sticky',
+          top: 0,
+          background: 'var(--color-panel, #1C1F2B)',
+          zIndex: 10
         }}>
-          {details.image ? (
-            <ProjectImage
-              imagePath={details.image}
-              repoUrl={project.url}
-              alt={project.name}
+          <div>
+            <span
+              className="font-sans"
               style={{
-                width: '100%',
-                height: '100%',
-                objectFit: details.fit || 'cover',
-                objectPosition: details.position || 'center'
+                fontSize: '11px',
+                fontWeight: 600,
+                color: 'var(--color-secondary, #5B7B9A)',
+                textTransform: 'uppercase',
+                letterSpacing: '0.08em',
+                fontVariantCaps: 'all-small-caps'
               }}
-            />
-          ) : (
-            <div style={{
-              width: '100%',
-              height: '100%',
-              background: 'var(--color-panel, #1C1F2B)'
-            }} />
-          )}
-
-          {/* Title Layer Overlay */}
-          <div style={{
-            position: 'absolute',
-            inset: 0,
-            background: 'linear-gradient(to bottom, transparent 30%, var(--bg-dark-900) 100%)',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'end',
-            padding: '30px'
-          }}>
-            <span className="font-mono" style={{ fontSize: '10px', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '8px' }}>
-              {project.category} / {project.role}
+            >
+              {project.category}
             </span>
-            <h2 className="font-heading" style={{ fontSize: 'clamp(24px, 4vw, 36px)', fontWeight: '400', color: 'var(--text-primary)' }}>
+            <h2 className="font-serif" style={{ fontSize: '22px', fontWeight: '400', color: 'var(--color-text, #EDEAE0)', margin: '4px 0 0 0' }}>
               {project.name}
             </h2>
           </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            {project.url && (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noreferrer"
+                className="font-sans"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '7px 14px',
+                  borderRadius: '6px',
+                  border: '1px solid var(--border-subtle)',
+                  background: 'var(--color-raised, #242838)',
+                  color: 'var(--color-text, #EDEAE0)',
+                  fontSize: '12px',
+                  textDecoration: 'none'
+                }}
+              >
+                <Github size={13} />
+                <span>Code</span>
+              </a>
+            )}
+
+            <button
+              onClick={onClose}
+              style={{
+                background: 'transparent',
+                border: '1px solid var(--border-subtle)',
+                color: 'var(--text-muted)',
+                padding: '7px',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                transition: 'all 0.2s'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.color = 'var(--text-primary)';
+                e.currentTarget.style.borderColor = 'var(--border-strong)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.color = 'var(--text-muted)';
+                e.currentTarget.style.borderColor = 'var(--border-subtle)';
+              }}
+            >
+              <X size={16} />
+            </button>
+          </div>
         </div>
 
-        {/* Details Grid Body */}
-        <div style={{ padding: '30px', display: 'flex', flexDirection: 'column', gap: '32px' }}>
+        {/* Text Tabs Row */}
+        <div style={{
+          display: 'flex',
+          gap: '24px',
+          padding: '0 28px',
+          borderBottom: '1px solid var(--border-subtle)',
+          background: 'var(--color-panel, #1C1F2B)'
+        }}>
+          {[
+            { id: 'overview', label: 'Overview' },
+            { id: 'specs', label: 'Architecture & Tech' },
+            ...(hasScreenshots ? [{ id: 'screenshots', label: `Screenshots (${details.screenshots.length})` }] : [])
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className="font-sans"
+              style={{
+                padding: '14px 0',
+                background: 'transparent',
+                border: 'none',
+                borderBottom: activeTab === tab.id ? '2px solid var(--color-accent, #B8862F)' : '2px solid transparent',
+                color: activeTab === tab.id ? 'var(--color-text, #EDEAE0)' : 'var(--text-muted)',
+                fontSize: '13px',
+                fontWeight: activeTab === tab.id ? '500' : '400',
+                cursor: 'pointer',
+                transition: 'all 0.2s'
+              }}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
 
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: '1.2fr 0.8fr',
-            gap: '40px'
-          }} className="modal-grid">
-
-            {/* Left: Full Narrative */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
-              <div>
-                <h3 className="font-heading" style={{ fontSize: '16px', fontWeight: '500', marginBottom: '12px', color: 'var(--text-primary)' }}>
-                  About Project
-                </h3>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '14.5px', lineHeight: '1.65', margin: 0, fontWeight: '300' }}>
-                  {details.fullDescription}
-                </p>
-              </div>
-
-              {/* Detailed Problem Solved Block */}
-              <div style={{ borderLeft: '1px solid var(--border-strong)', paddingLeft: '16px' }}>
-                <h4 className="font-mono" style={{ fontSize: '10px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '8px' }}>
-                  Problem Solved
-                </h4>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: '1.6', margin: 0, fontWeight: '300' }}>
-                  {caseStudy.problem}
-                </p>
-              </div>
-
-              {/* Detailed Key Accomplishments */}
-              <div>
-                <h4 className="font-mono" style={{ fontSize: '10px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '12px' }}>
-                  Key accomplishments & milestones
-                </h4>
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  {caseStudy.achievements.map((ach, idx) => (
-                    <li key={idx} style={{ fontSize: '14px', color: 'var(--text-primary)', display: 'flex', alignItems: 'start', gap: '10px', fontWeight: '300' }}>
-                      <span style={{ width: '4px', height: '4px', background: 'var(--text-secondary)', borderRadius: '50%', marginTop: '9px', flexShrink: 0 }} />
-                      <span>{ach}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* Right: Specs & Actions */}
+        {/* Modal Tab Body */}
+        <div style={{ padding: '28px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
+          {activeTab === 'overview' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+              {/* Cover Image Area */}
+              {details.image && (
+                <div style={{ height: '260px', borderRadius: '12px', overflow: 'hidden', background: 'var(--color-base, #13151C)', border: '1px solid var(--border-subtle)' }}>
+                  <ProjectImage
+                    imagePath={details.image}
+                    repoUrl={project.url}
+                    alt={project.name}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: details.fit || 'cover',
+                      objectPosition: details.position || 'center'
+                    }}
+                  />
+                </div>
+              )}
 
-              {/* Tech Stack Spec List */}
               <div>
-                <h4 className="font-mono" style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <Cpu size={12} /> Tech Stack
+                <h4
+                  className="font-sans"
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    color: 'var(--color-secondary, #5B7B9A)',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.08em',
+                    fontVariantCaps: 'all-small-caps',
+                    marginBottom: '8px'
+                  }}
+                >
+                  Description
                 </h4>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                <p className="font-sans" style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: '1.65', margin: 0 }}>
+                  {details.fullDescription || details.impact}
+                </p>
+              </div>
+
+              {caseStudy.problem && (
+                <div style={{ borderLeft: '2px solid var(--border-subtle)', paddingLeft: '16px' }}>
+                  <h4
+                    className="font-sans"
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      color: 'var(--text-muted)',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.08em',
+                      fontVariantCaps: 'all-small-caps',
+                      marginBottom: '6px'
+                    }}
+                  >
+                    Problem Addressed
+                  </h4>
+                  <p className="font-sans" style={{ color: 'var(--text-secondary)', fontSize: '13.5px', lineHeight: '1.55', margin: 0 }}>
+                    {caseStudy.problem}
+                  </p>
+                </div>
+              )}
+
+              {caseStudy.achievements && caseStudy.achievements.length > 0 && (
+                <div>
+                  <h4
+                    className="font-sans"
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      color: 'var(--text-muted)',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.08em',
+                      fontVariantCaps: 'all-small-caps',
+                      marginBottom: '10px'
+                    }}
+                  >
+                    Milestones &amp; Highlights
+                  </h4>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    {caseStudy.achievements.map((ach, idx) => (
+                      <li key={idx} style={{ fontSize: '13.5px', color: 'var(--color-text, #EDEAE0)', display: 'flex', alignItems: 'start', gap: '10px' }}>
+                        <span style={{ color: 'var(--color-accent, #B8862F)', flexShrink: 0 }}>•</span>
+                        <span>{ach}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeTab === 'specs' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+              <div>
+                <h4
+                  className="font-sans"
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    color: 'var(--color-secondary, #5B7B9A)',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.08em',
+                    fontVariantCaps: 'all-small-caps',
+                    marginBottom: '12px'
+                  }}
+                >
+                  Technologies &amp; Frameworks
+                </h4>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                   {details.tags.map((tag, tIdx) => (
                     <span
                       key={tIdx}
                       className="font-mono"
                       style={{
-                        fontSize: '10px',
-                        background: 'rgba(255, 255, 255, 0.02)',
+                        fontSize: '11px',
+                        background: 'var(--color-raised, #242838)',
                         border: '1px solid var(--border-subtle)',
-                        borderRadius: '4px',
-                        padding: '4px 10px',
-                        color: 'var(--text-secondary)'
+                        borderRadius: '6px',
+                        padding: '5px 12px',
+                        color: 'var(--color-text, #EDEAE0)'
                       }}
                     >
                       {tag}
@@ -1110,24 +1165,34 @@ const ProjectDetailModal = ({ project, onClose }) => {
                 </div>
               </div>
 
-              {/* Language Composition Spec List */}
               {project.languages && Object.keys(project.languages).length > 0 && (
                 <div>
-                  <h4 className="font-mono" style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Layers size={12} /> Language Composition
+                  <h4
+                    className="font-sans"
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      color: 'var(--color-secondary, #5B7B9A)',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.08em',
+                      fontVariantCaps: 'all-small-caps',
+                      marginBottom: '12px'
+                    }}
+                  >
+                    Repository Language Composition
                   </h4>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                     {Object.entries(project.languages).map(([lang, pct], lIdx) => (
                       <span
                         key={lIdx}
                         className="font-mono"
                         style={{
-                          fontSize: '10px',
-                          background: 'rgba(255, 255, 255, 0.02)',
+                          fontSize: '11px',
+                          background: 'var(--color-raised, #242838)',
                           border: '1px solid var(--border-strong)',
-                          borderRadius: '4px',
-                          padding: '4px 10px',
-                          color: 'var(--text-secondary)'
+                          borderRadius: '6px',
+                          padding: '5px 12px',
+                          color: 'var(--color-text, #EDEAE0)'
                         }}
                       >
                         {lang}: {pct}%
@@ -1136,95 +1201,31 @@ const ProjectDetailModal = ({ project, onClose }) => {
                   </div>
                 </div>
               )}
-
-              {/* Action Buttons */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {project.url && (
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '8px',
-                      padding: '12px',
-                      borderRadius: '4px',
-                      border: '1px solid var(--border-strong)',
-                      background: 'rgba(255, 255, 255, 0.01)',
-                      color: 'var(--text-primary)',
-                      textDecoration: 'none',
-                      fontSize: '12px',
-                      fontFamily: 'JetBrains Mono, monospace',
-                      fontWeight: '500',
-                      transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
-                    }}
-                    onMouseEnter={(e) => e.target.style.background = 'rgba(255, 255, 255, 0.04)'}
-                    onMouseLeave={(e) => e.target.style.background = 'rgba(255, 255, 255, 0.01)'}
-                  >
-                    <Github size={13} /> Source Code <ExternalLink size={11} />
-                  </a>
-                )}
-
-                {details.demoUrl && (
-                  <a
-                    href={details.demoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '8px',
-                      padding: '12px',
-                      borderRadius: '4px',
-                      background: 'var(--text-primary)',
-                      color: '#0A0A0B',
-                      textDecoration: 'none',
-                      fontSize: '12px',
-                      fontFamily: 'JetBrains Mono, monospace',
-                      fontWeight: '500',
-                      transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
-                    }}
-                    onMouseEnter={(e) => e.target.style.background = 'rgba(255,255,255,0.9)'}
-                    onMouseLeave={(e) => e.target.style.background = 'var(--text-primary)'}
-                  >
-                    <Globe size={13} /> Live Demo <ExternalLink size={11} />
-                  </a>
-                )}
-              </div>
             </div>
+          )}
 
-          </div>
-
-          {/* Screenshots Sub-Gallery */}
-          {hasScreenshots && (
-            <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '30px' }}>
-              <h4 className="font-mono" style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Layers size={12} /> Screenshots & Demos (Click to view full size)
-              </h4>
-
+          {activeTab === 'screenshots' && hasScreenshots && (
+            <div>
               <div style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
-                gap: '16px'
+                gap: '14px'
               }}>
                 {details.screenshots.map((src, sIdx) => (
                   <div
                     key={sIdx}
                     onClick={() => setActiveImageIndex(sIdx)}
                     style={{
-                      borderRadius: '4px',
+                      borderRadius: '8px',
                       border: '1px solid var(--border-subtle)',
                       overflow: 'hidden',
-                      height: '140px',      height: '140px',
-                      background: '#07070a',
+                      height: '150px',
+                      background: 'var(--color-base, #13151C)',
                       cursor: 'zoom-in',
                       transition: 'border-color 0.2s'
                     }}
-                    onMouseEnter={(e) => e.currentTarget.style.borderColor = 'rgba(0, 240, 255, 0.25)'}
-                    onMouseLeave={(e) => e.currentTarget.style.borderColor = 'rgba(255,255,255,0.04)'}
+                    onMouseEnter={(e) => e.currentTarget.style.borderColor = 'var(--color-accent, #B8862F)'}
+                    onMouseLeave={(e) => e.currentTarget.style.borderColor = 'var(--border-subtle)'}
                   >
                     <ProjectImage
                       imagePath={src}
@@ -1241,7 +1242,6 @@ const ProjectDetailModal = ({ project, onClose }) => {
               </div>
             </div>
           )}
-
         </div>
 
       </motion.div>

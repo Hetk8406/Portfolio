@@ -85,7 +85,7 @@ const ContactFooter = ({ userData }) => {
               <div style={{ display: 'flex', gap: '16px', alignItems: 'center', zIndex: 2 }}>
                 <Mail size={16} color="var(--text-secondary)" />
                 <div>
-                  <div className="font-mono" style={{ fontSize: '9px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px' }}>EMAIL</div>
+                  <div className="font-sans" style={{ fontSize: '11px', color: 'var(--color-secondary, #5B7B9A)', textTransform: 'uppercase', letterSpacing: '0.08em', fontVariantCaps: 'all-small-caps', fontWeight: 600 }}>Email</div>
                   <a href={`mailto:${userData?.personalInfo?.email || "hetkikani880@gmail.com"}`} style={{ fontSize: '14px', color: 'var(--text-primary)', textDecoration: 'none', fontWeight: '400' }}>
                     {userData?.personalInfo?.email || "hetkikani880@gmail.com"}
                   </a>
@@ -95,7 +95,7 @@ const ContactFooter = ({ userData }) => {
               <div style={{ display: 'flex', gap: '16px', alignItems: 'center', zIndex: 2 }}>
                 <MapPin size={16} color="var(--text-secondary)" />
                 <div>
-                  <div className="font-mono" style={{ fontSize: '9px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px' }}>LOCATION</div>
+                  <div className="font-sans" style={{ fontSize: '11px', color: 'var(--color-secondary, #5B7B9A)', textTransform: 'uppercase', letterSpacing: '0.08em', fontVariantCaps: 'all-small-caps', fontWeight: 600 }}>Location</div>
                   <div style={{ fontSize: '14px', color: 'var(--text-primary)', fontWeight: '400' }}>
                     {userData?.personalInfo?.location || "Ahmedabad, Gujarat, India"}
                   </div>
@@ -104,8 +104,8 @@ const ContactFooter = ({ userData }) => {
             </div>
 
             <div>
-              <h4 className="font-mono" style={{ fontSize: '10px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: '16px' }}>
-                DIGITAL FOOTPRINT
+              <h4 className="font-sans" style={{ fontSize: '11px', color: 'var(--color-secondary, #5B7B9A)', textTransform: 'uppercase', letterSpacing: '0.08em', fontVariantCaps: 'all-small-caps', fontWeight: 600, marginBottom: '16px' }}>
+                Digital Footprint
               </h4>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
                 {Object.entries(socialLinks).map(([platform, url]) => (
@@ -125,7 +125,7 @@ const ContactFooter = ({ userData }) => {
           >
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px', zIndex: 2, position: 'relative' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <label className="font-mono" style={{ fontSize: '10px', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Full Name</label>
+                <label className="font-sans" style={{ fontSize: '11px', color: 'var(--color-secondary, #5B7B9A)', textTransform: 'uppercase', letterSpacing: '0.08em', fontVariantCaps: 'all-small-caps', fontWeight: 600 }}>Full Name</label>
                 <input
                   type="text"
                   name="name"
@@ -138,7 +138,7 @@ const ContactFooter = ({ userData }) => {
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <label className="font-mono" style={{ fontSize: '10px', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Email Address</label>
+                <label className="font-sans" style={{ fontSize: '11px', color: 'var(--color-secondary, #5B7B9A)', textTransform: 'uppercase', letterSpacing: '0.08em', fontVariantCaps: 'all-small-caps', fontWeight: 600 }}>Email Address</label>
                 <input
                   type="email"
                   name="email"
@@ -151,7 +151,7 @@ const ContactFooter = ({ userData }) => {
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <label className="font-mono" style={{ fontSize: '10px', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Message</label>
+                <label className="font-sans" style={{ fontSize: '11px', color: 'var(--color-secondary, #5B7B9A)', textTransform: 'uppercase', letterSpacing: '0.08em', fontVariantCaps: 'all-small-caps', fontWeight: 600 }}>Message</label>
                 <textarea
                   name="message"
                   rows="4"
@@ -207,7 +207,7 @@ const ContactFooter = ({ userData }) => {
           borderTop: '1px solid var(--border-subtle)',
           textAlign: 'center'
         }}>
-          <p className="font-mono" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
+          <p className="font-sans" style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
             &copy; {new Date().getFullYear()} {userData?.personalInfo?.name || "Het Kikani"}. All loops closed.
           </p>
         </div>

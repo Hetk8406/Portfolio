@@ -120,10 +120,10 @@
           "description": "Predicting Indian stock market prices using machine learning algortihms.",
           "url": "https://github.com/Hetk8406/QuantCore",
           "languages": {
-            "JavaScript": 81.1,
-            "Python": 17.3,
-            "CSS": 0.7,
-            "HTML": 0.6,
+            "JavaScript": 79.7,
+            "Python": 17.1,
+            "CSS": 2.1,
+            "HTML": 0.9,
             "Batchfile": 0.3
           }
         },
