@@ -162,7 +162,7 @@ const AboutHero = ({ userData, isSummary }) => {
                     Institution
                   </span>
                   <span style={{ fontSize: '12.5px', fontWeight: 500, color: 'var(--color-text, #EDEAE0)' }}>
-                    GTU (Gujarat Tech Univ)
+                    GTU (Gujarat Technological University)
                   </span>
                 </div>
 
@@ -283,7 +283,7 @@ const AboutHero = ({ userData, isSummary }) => {
                   </a>
                 )}
                 <a
-                  href="mailto:hetkikani804@gmail.com"
+                  href="mailto:hetkikani880@gmail.com"
                   style={socialLinkStyle}
                   aria-label="Email"
                 >
