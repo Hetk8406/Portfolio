@@ -15,9 +15,8 @@ const AboutHero = ({ userData, isSummary }) => {
           {/* Left Bento Tile: Biography & Academic Focus */}
           <BentoCard
             span={{
-              desktop: { cols: 7, rows: 2 },
-              tablet: { cols: 6, rows: 2 },
-              mobile: { cols: 1, rows: 1 }
+              cols: { desktop: 6, tablet: 6, mobile: 1 },
+              rows: { desktop: 1, tablet: 1, mobile: 1 }
             }}
             padding="lg"
             className="flex flex-col justify-between"
@@ -297,9 +296,8 @@ const AboutHero = ({ userData, isSummary }) => {
           {/* Right Bento Tile: Technical Project Architecture — LegalPal (Grounded in repo README) */}
           <BentoCard
             span={{
-              desktop: { cols: 5, rows: 2 },
-              tablet: { cols: 6, rows: 2 },
-              mobile: { cols: 1, rows: 1 }
+              cols: { desktop: 6, tablet: 6, mobile: 1 },
+              rows: { desktop: 1, tablet: 1, mobile: 1 }
             }}
             padding="lg"
             className="flex flex-col justify-between"

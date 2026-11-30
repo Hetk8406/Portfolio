@@ -22,6 +22,7 @@ import Navigation from '../components/Navigation';
 import { BentoGrid, BentoCard } from '../components/bento';
 import ProjectScreenshot from '../components/bento/ProjectScreenshot';
 import HowIBuild from '../components/HowIBuild';
+import { projectMocksMap } from '../data/projectMocks';
 import userData from '../../userProfileData.json';
 
 export default function Home() {
@@ -454,7 +455,7 @@ export default function Home() {
             <div style={{ position: 'relative', width: '100%', height: '100%', minHeight: '220px', padding: '14px' }}>
               <ProjectScreenshot
                 repoUrl={featuredProject.url}
-                imagePath={featuredProject.featuredImage}
+                imagePath={featuredProject.featuredImage || projectMocksMap[featuredProject.name]?.image}
                 alt={featuredProject.name}
                 fallbackTitle={featuredProject.name}
                 style={{ height: '100%', width: '100%' }}
@@ -570,7 +571,7 @@ export default function Home() {
             <div style={{ height: '140px', width: '100%', padding: '12px 12px 0 12px', boxSizing: 'border-box' }}>
               <ProjectScreenshot
                 repoUrl={projectImageLed.url}
-                imagePath={projectImageLed.featuredImage}
+                imagePath={projectImageLed.featuredImage || projectMocksMap[projectImageLed.name]?.image}
                 alt={projectImageLed.name}
                 fallbackTitle={projectImageLed.name}
                 style={{ height: '100%', width: '100%' }}

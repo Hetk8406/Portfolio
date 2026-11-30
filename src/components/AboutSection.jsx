@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Award, ExternalLink, X, ArrowUpRight, GraduationCap, Briefcase, CheckCircle2 } from 'lucide-react';
+import { Award, ExternalLink, X, ArrowUpRight, GraduationCap, CheckCircle2 } from 'lucide-react';
 import BentoGrid from './bento/BentoGrid';
 import BentoCard from './bento/BentoCard';
 import HowIBuild from './HowIBuild';
 
 const AboutSection = ({ userData, limit }) => {
-  const experiences = userData?.linkedin?.experience || [];
   const education = userData?.linkedin?.education || [];
   const rawCertifications = userData?.linkedin?.certifications || [];
   const certifications = [...rawCertifications].sort((a, b) => (parseInt(b.date) || 0) - (parseInt(a.date) || 0));
@@ -19,118 +18,11 @@ const AboutSection = ({ userData, limit }) => {
     <section id="about" style={{ padding: '0 0 80px 0', background: 'var(--bg-dark-950)' }}>
       <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 16px' }}>
         <BentoGrid>
-          {/* Tile 1: Experience Timeline */}
+          {/* Tile 1: Education (Wide Tile: 12 cols, two side-by-side entries) */}
           <BentoCard
             span={{
-              desktop: { cols: 6, rows: 1 },
-              tablet: { cols: 6, rows: 1 },
-              mobile: { cols: 1, rows: 1 }
-            }}
-            padding="lg"
-            className="flex flex-col justify-between"
-          >
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                <Briefcase size={14} style={{ color: 'var(--color-accent, #B8862F)' }} />
-                <span
-                  className="font-sans"
-                  style={{
-                    fontSize: '11px',
-                    fontWeight: 600,
-                    color: 'var(--color-accent, #B8862F)',
-                    letterSpacing: '0.08em',
-                    fontVariantCaps: 'all-small-caps',
-                    textTransform: 'uppercase'
-                  }}
-                >
-                  Experience Timeline
-                </span>
-              </div>
-
-              <h2
-                className="font-heading"
-                style={{
-                  fontSize: '22px',
-                  fontWeight: 600,
-                  color: 'var(--color-text, #EDEAE0)',
-                  marginBottom: '16px'
-                }}
-              >
-                Practical Apprenticeship
-              </h2>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                {experiences.map((exp, idx) => (
-                  <div
-                    key={idx}
-                    style={{
-                      padding: '16px',
-                      background: 'var(--color-raised, #242838)',
-                      borderRadius: '12px',
-                      border: '1px solid var(--border-subtle)'
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
-                      <span
-                        className="font-sans"
-                        style={{
-                          fontSize: '11px',
-                          color: 'var(--color-secondary, #5B7B9A)',
-                          letterSpacing: '0.08em',
-                          fontVariantCaps: 'all-small-caps',
-                          textTransform: 'uppercase',
-                          fontWeight: 600
-                        }}
-                      >
-                        {exp.period}
-                      </span>
-                      <span
-                        style={{
-                          fontSize: '11px',
-                          color: 'var(--color-accent, #B8862F)',
-                          fontWeight: 500
-                        }}
-                      >
-                        {exp.company}
-                      </span>
-                    </div>
-
-                    <h3 style={{ fontSize: '15px', fontWeight: 600, color: 'var(--color-text, #EDEAE0)', marginBottom: '6px' }}>
-                      {exp.role}
-                    </h3>
-                    <p style={{ fontSize: '13px', color: 'var(--color-text-muted, rgba(237, 234, 224, 0.7))', lineHeight: '1.55', margin: 0 }}>
-                      {exp.description}
-                    </p>
-                  </div>
-                ))}
-
-                {experiences.length === 0 && (
-                  <p style={{ fontSize: '13px', color: 'var(--color-text-muted)' }}>
-                    No corporate employment history. Focused on academic research and engineering open source projects.
-                  </p>
-                )}
-              </div>
-            </div>
-
-            <div
-              style={{
-                marginTop: '16px',
-                paddingTop: '12px',
-                borderTop: '1px solid var(--border-subtle)',
-                fontSize: '11px',
-                color: 'var(--color-text-muted)'
-              }}
-            >
-              Academic focus: Data analysis, tabular validations, and quantitative research.
-            </div>
-          </BentoCard>
-
-          {/* Tile 2: Education */}
-          <BentoCard
-            span={{
-              desktop: { cols: 6, rows: 1 },
-              tablet: { cols: 6, rows: 1 },
-              mobile: { cols: 1, rows: 1 }
+              cols: { desktop: 12, tablet: 6, mobile: 1 },
+              rows: { desktop: 1, tablet: 1, mobile: 1 }
             }}
             padding="lg"
             className="flex flex-col justify-between"
@@ -165,44 +57,55 @@ const AboutSection = ({ userData, limit }) => {
                 Education &amp; Qualifications
               </h2>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                  gap: '16px'
+                }}
+              >
                 {education.map((edu, idx) => (
                   <div
                     key={idx}
                     style={{
-                      padding: '16px',
+                      padding: '16px 20px',
                       background: 'var(--color-raised, #242838)',
                       borderRadius: '12px',
-                      border: '1px solid var(--border-subtle)'
+                      border: '1px solid var(--border-subtle)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'space-between'
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
-                      <span
-                        className="font-sans"
-                        style={{
-                          fontSize: '11px',
-                          color: 'var(--color-secondary, #5B7B9A)',
-                          letterSpacing: '0.08em',
-                          fontVariantCaps: 'all-small-caps',
-                          textTransform: 'uppercase',
-                          fontWeight: 600
-                        }}
-                      >
-                        {edu.period}
-                      </span>
-                      {edu.grade && (
-                        <span style={{ fontSize: '10.5px', color: 'var(--color-accent, #B8862F)', fontWeight: 500 }}>
-                          {edu.grade}
+                    <div>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
+                        <span
+                          className="font-sans"
+                          style={{
+                            fontSize: '11px',
+                            color: 'var(--color-secondary, #5B7B9A)',
+                            letterSpacing: '0.08em',
+                            fontVariantCaps: 'all-small-caps',
+                            textTransform: 'uppercase',
+                            fontWeight: 600
+                          }}
+                        >
+                          {edu.period}
                         </span>
-                      )}
-                    </div>
+                        {edu.grade && (
+                          <span style={{ fontSize: '10.5px', color: 'var(--color-accent, #B8862F)', fontWeight: 500 }}>
+                            {edu.grade}
+                          </span>
+                        )}
+                      </div>
 
-                    <h3 style={{ fontSize: '15px', fontWeight: 600, color: 'var(--color-text, #EDEAE0)', marginBottom: '4px' }}>
-                      {edu.degree}
-                    </h3>
-                    <p style={{ fontSize: '13px', color: 'var(--color-text-muted, rgba(237, 234, 224, 0.7))', margin: 0 }}>
-                      {edu.institution}
-                    </p>
+                      <h3 style={{ fontSize: '15.5px', fontWeight: 600, color: 'var(--color-text, #EDEAE0)', marginBottom: '4px' }}>
+                        {edu.degree}
+                      </h3>
+                      <p style={{ fontSize: '13px', color: 'var(--color-text-muted, rgba(237, 234, 224, 0.7))', margin: 0 }}>
+                        {edu.institution}
+                      </p>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -221,12 +124,11 @@ const AboutSection = ({ userData, limit }) => {
             </div>
           </BentoCard>
 
-          {/* Tile 3: How I Build */}
+          {/* Tile 2: How I Build (Wide Tile: 12 cols, 3 horizontal groups on desktop) */}
           <BentoCard
             span={{
-              desktop: { cols: 12, rows: 1 },
-              tablet: { cols: 6, rows: 1 },
-              mobile: { cols: 1, rows: 1 }
+              cols: { desktop: 12, tablet: 6, mobile: 1 },
+              rows: { desktop: 1, tablet: 1, mobile: 1 }
             }}
             padding="lg"
           >
@@ -263,13 +165,12 @@ const AboutSection = ({ userData, limit }) => {
             <HowIBuild variant="full" />
           </BentoCard>
 
-          {/* Tile 4: Certifications & Licenses */}
+          {/* Tile 3: Certifications & Licenses (Wide Tile: 12 cols, thumbnail grid 3-4 per row) */}
           {certifications.length > 0 && (
             <BentoCard
               span={{
-                desktop: { cols: 12, rows: 1 },
-                tablet: { cols: 6, rows: 1 },
-                mobile: { cols: 1, rows: 1 }
+                cols: { desktop: 12, tablet: 6, mobile: 1 },
+                rows: { desktop: 1, tablet: 1, mobile: 1 }
               }}
               padding="lg"
             >

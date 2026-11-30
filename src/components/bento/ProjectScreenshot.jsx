@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState } from 'react';
+import { projectMocksMap } from '../../data/projectMocks';
 
 /**
  * Robust image loader for GitHub repository screenshots.
- * Tries raw.githubusercontent.com candidate paths across branches/folders,
- * with fallbacks and a sleek fallback UI if no screenshot exists.
+ * Resolves images directly from raw.githubusercontent.com across branches (main/master)
+ * and repository subpaths, with an elegant fallback UI if every candidate fails.
  */
 export default function ProjectScreenshot({
   repoUrl,
@@ -18,42 +19,45 @@ export default function ProjectScreenshot({
   const [srcIndex, setSrcIndex] = useState(0);
   const [hasError, setHasError] = useState(false);
 
+  // If imagePath was not passed directly, look it up in projectMocksMap by project name/title
+  const resolvedPath = imagePath || projectMocksMap[fallbackTitle]?.image || projectMocksMap[alt]?.image || null;
+
   const getCandidateSources = (path, url) => {
-    const candidates = [];
-    if (path) {
-      if (path.startsWith('http://') || path.startsWith('https://')) {
-        return [path];
-      }
-      const filename = path.split('/').pop();
-      const encodedFilename = encodeURIComponent(filename);
-      candidates.push(path);
-      candidates.push(filename);
-      candidates.push(encodedFilename);
+    if (!path && !url) return [];
+    if (path && (path.startsWith('http://') || path.startsWith('https://'))) {
+      return [path];
     }
+
+    const candidates = [];
+    const filename = path ? path.split('/').pop() : 'screenshot.png';
 
     if (url) {
       const match = url.match(/github\.com\/([^\/]+)\/([^\/]+)/);
       if (match) {
         const owner = match[1];
+        // Clean repo slug from URL, e.g. "Customer-Churn-Predictor-REST-API"
         const repo = match[2].replace(/\.git$/, '');
-        const filename = path ? path.split('/').pop() : 'screenshot.png';
+        const encodedPath = path ? encodeURI(path) : null;
         const encodedFilename = encodeURIComponent(filename);
 
+        const branches = ['main', 'master'];
         const subpaths = [
-          path ? encodeURI(path) : null,
+          encodedPath,
           encodedFilename,
           `${repo}/${encodedFilename}`,
+          `${repo}/${filename}`,
           `Screenshot/${encodedFilename}`,
           `screenshots/${encodedFilename}`,
           `images/${encodedFilename}`,
           `assets/${encodedFilename}`,
+          `screenshots/${filename}`,
+          `Screenshot/${filename}`,
           'screenshot.png',
           'Screenshot.png',
           'preview.png',
-          'cover.png',
+          'cover.png'
         ].filter(Boolean);
 
-        const branches = ['main', 'master'];
         for (const branch of branches) {
           for (const sub of subpaths) {
             const candidateUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${sub}`;
@@ -65,6 +69,7 @@ export default function ProjectScreenshot({
       }
     }
 
+    // Local asset fallback as final resort
     if (path) {
       candidates.push(`/images/projects/${path}`);
     }
@@ -72,11 +77,11 @@ export default function ProjectScreenshot({
     return candidates;
   };
 
-  const sources = getCandidateSources(imagePath, repoUrl);
+  const sources = getCandidateSources(resolvedPath, repoUrl);
 
   const handleImageError = () => {
     if (srcIndex < sources.length - 1) {
-      setSrcIndex(prev => prev + 1);
+      setSrcIndex((prev) => prev + 1);
     } else {
       setHasError(true);
     }
@@ -117,7 +122,7 @@ export default function ProjectScreenshot({
           Repo Screenshot
         </span>
         <span className="font-sans" style={{ fontSize: '13px', color: 'var(--text-primary)', marginTop: '4px', fontWeight: '500' }}>
-          {fallbackTitle || 'Project Preview'}
+          {fallbackTitle || alt || 'Project Preview'}
         </span>
       </div>
     );
@@ -125,6 +130,7 @@ export default function ProjectScreenshot({
 
   return (
     <img
+      key={sources[srcIndex]}
       src={sources[srcIndex]}
       alt={alt || fallbackTitle || 'Project Preview'}
       onError={handleImageError}
@@ -137,7 +143,6 @@ export default function ProjectScreenshot({
         borderRadius: '8px',
         ...style,
       }}
-      loading="lazy"
     />
   );
 }

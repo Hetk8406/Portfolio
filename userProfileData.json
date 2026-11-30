@@ -14,14 +14,7 @@
     },
     "linkedin": {
       "about": "Pursuing B.E in CSE (Data Science) | Full Stack Web Developer | Aspiring Data Scientist | Exploring AI & ML",
-      "experience": [
-        {
-          "role": "Summer Intern",
-          "company": "Aarogix",
-          "period": "May 2025 - Jun 2025",
-          "description": "Apprenticeship focused on Data Analysis and Data Entry."
-        }
-      ],
+      "experience": [],
       "education": [
         {
           "institution": "Gujarat Technological University (GTU)",
@@ -130,7 +123,16 @@
           "order": 1,
           "_comment_summary": "DRAFT: Generated from repo README. Review and edit as needed.",
           "summary": "An open financial analytics and stock forecasting terminal for Indian (NSE/BSE) and global equity markets. Pairs statistical price regressions and recurrent LSTM neural networks with trailing backtests and news sentiment analysis.",
-          "filterCategory": "Machine Learning Engineering"
+          "filterCategory": "Machine Learning Engineering",
+          "pushed_at": "2026-11-29T04:21:06Z",
+          "stargazers_count": 1,
+          "languageBytes": {
+            "JavaScript": 200605,
+            "Python": 42990,
+            "CSS": 5370,
+            "HTML": 2171,
+            "Batchfile": 631
+          }
         },
         {
           "name": "LegalPal",
@@ -148,7 +150,15 @@
           "order": 2,
           "_comment_summary": "DRAFT: Generated from repo README. Review and edit as needed.",
           "summary": "An AI-powered legal assistant platform designed to simplify Indian law, contract review, and legal research. Features an intelligent consultation chat, automated document analyzer, virtual courtroom simulator, and IPC law explorer.",
-          "filterCategory": "Web Apps"
+          "filterCategory": "Web Apps",
+          "pushed_at": "2026-09-11T16:44:59Z",
+          "stargazers_count": 1,
+          "languageBytes": {
+            "JavaScript": 1002302,
+            "Python": 8227,
+            "HTML": 2048,
+            "CSS": 1333
+          }
         },
         {
           "name": "Finora",
@@ -170,7 +180,19 @@
           "order": 3,
           "_comment_summary": "DRAFT: Generated from repo README. Review and edit as needed.",
           "summary": "An offline-first Flutter mobile application designed for accounting, project estimation, and fee calculations. Provides local data management and export capabilities paired with cloud synchronization for multi-device access.",
-          "filterCategory": "Mobile Apps"
+          "filterCategory": "Mobile Apps",
+          "pushed_at": "2026-09-11T16:50:36Z",
+          "stargazers_count": 0,
+          "languageBytes": {
+            "Dart": 74344,
+            "C++": 25702,
+            "CMake": 19828,
+            "HTML": 3370,
+            "Swift": 2819,
+            "C": 1488,
+            "Kotlin": 132,
+            "Objective-C": 38
+          }
         },
         {
           "name": "RiceLeaf Disease Detection",
@@ -187,7 +209,14 @@
           "order": 99,
           "_comment_summary": "DRAFT: Generated from repo README. Review and edit as needed.",
           "summary": "A deep learning capstone project designed to classify Bacterial leaf blight, Brown spot, and Leaf smut infections from rice leaf imagery. Combines convolutional neural network architectures and MobileNetV2 transfer learning with an interactive Plotly Dash diagnostic dashboard.",
-          "filterCategory": "Data Science"
+          "filterCategory": "Data Science",
+          "pushed_at": "2026-09-12T04:15:58Z",
+          "stargazers_count": 0,
+          "languageBytes": {
+            "Jupyter Notebook": 1738648,
+            "Python": 47151,
+            "CSS": 2601
+          }
         },
         {
           "name": "Customer Transaction Prediction",
@@ -204,7 +233,14 @@
           "order": 99,
           "_comment_summary": "DRAFT: Generated from repo README. Review and edit as needed.",
           "summary": "A data science capstone project focused on predicting whether an e-commerce customer will complete a future transaction. Features exploratory data analysis, class imbalance handling, and an interactive Dash web application for real-time inference.",
-          "filterCategory": "Data Science"
+          "filterCategory": "Data Science",
+          "pushed_at": "2026-09-12T04:19:03Z",
+          "stargazers_count": 0,
+          "languageBytes": {
+            "Jupyter Notebook": 361972,
+            "Python": 38613,
+            "CSS": 2966
+          }
         },
         {
           "name": "Home Loan Default",
@@ -223,7 +259,16 @@
           "order": 99,
           "_comment_summary": "DRAFT: Generated from repo README. Review and edit as needed.",
           "summary": "An end-to-end data science project predicting residential home loan defaults using the multi-table Home Credit dataset. Aggregates relational applicant data, trains classification models, and provides a local Flask dashboard for risk evaluation.",
-          "filterCategory": "Data Science"
+          "filterCategory": "Data Science",
+          "pushed_at": "2026-09-12T04:38:27Z",
+          "stargazers_count": 0,
+          "languageBytes": {
+            "Jupyter Notebook": 732970,
+            "HTML": 26856,
+            "JavaScript": 15880,
+            "Python": 12091,
+            "CSS": 10029
+          }
         },
         {
           "name": "Flipkart Project Classifier",
@@ -239,7 +284,13 @@
           "order": 99,
           "_comment_summary": "DRAFT: Generated from repo README. Review and edit as needed.",
           "summary": "A computer vision capstone project that classifies e-commerce product images into catalog departments for operations workflows. Implements deep convolutional neural networks in Keras along with a standalone Flask dashboard for live predictions.",
-          "filterCategory": "AI"
+          "filterCategory": "AI",
+          "pushed_at": "2026-09-12T04:56:04Z",
+          "stargazers_count": 0,
+          "languageBytes": {
+            "Jupyter Notebook": 3251361,
+            "Python": 44835
+          }
         },
         {
           "name": "Customer Churn Predictor REST API",
@@ -255,7 +306,13 @@
           "order": 99,
           "_comment_summary": "DRAFT: Generated from repo README. Review and edit as needed.",
           "summary": "An end-to-end machine learning pipeline predicting customer churn for an e-commerce retailer using RFM behavioral feature engineering. Serves trained XGBoost classification models via a containerized FastAPI REST service packaged with Docker.",
-          "filterCategory": "Machine Learning Engineering"
+          "filterCategory": "Machine Learning Engineering",
+          "pushed_at": "2026-09-12T04:58:27Z",
+          "stargazers_count": 0,
+          "languageBytes": {
+            "Jupyter Notebook": 1824390,
+            "Python": 23640
+          }
         },
         {
           "name": "Liver Patient Prediction",
@@ -271,7 +328,13 @@
           "order": 99,
           "_comment_summary": "DRAFT: Generated from repo README. Review and edit as needed.",
           "summary": "A clinical data science capstone project predicting liver disease risk using patient records and laboratory biomarkers. Evaluates supervised classification pipelines alongside an interactive diagnostic web application for clinical decision support.",
-          "filterCategory": "Data Science"
+          "filterCategory": "Data Science",
+          "pushed_at": "2026-09-12T04:41:13Z",
+          "stargazers_count": 0,
+          "languageBytes": {
+            "Jupyter Notebook": 1242574,
+            "Python": 61961
+          }
         },
         {
           "name": "House Price Prediction",
@@ -288,7 +351,14 @@
           "order": 99,
           "_comment_summary": "DRAFT: Generated from repo README. Review and edit as needed.",
           "summary": "A machine learning capstone project for residential property valuation based on the Ames, Iowa housing dataset. Implements regularized regression pipelines, feature importance analysis with SHAP, and an interactive Streamlit web application.",
-          "filterCategory": "Machine Learning Engineering"
+          "filterCategory": "Machine Learning Engineering",
+          "pushed_at": "2026-09-12T04:50:42Z",
+          "stargazers_count": 0,
+          "languageBytes": {
+            "Jupyter Notebook": 2748543,
+            "Python": 46878,
+            "HTML": 41227
+          }
         },
         {
           "name": "Sign Language Detection",
@@ -304,7 +374,13 @@
           "order": 4,
           "_comment_summary": "DRAFT: Generated from repo README. Review and edit as needed.",
           "summary": "A deep learning computer vision system for Indian Sign Language recognition that classifies 24 alphabetic static hand gestures. Uses MobileNetV2 transfer learning paired with an interactive Streamlit dashboard for real-time gesture prediction.",
-          "filterCategory": "AI"
+          "filterCategory": "AI",
+          "pushed_at": "2026-08-26T16:40:48Z",
+          "stargazers_count": 0,
+          "languageBytes": {
+            "Jupyter Notebook": 6353575,
+            "Python": 18879
+          }
         },
         {
           "name": "Flight Price Prediction",
@@ -321,7 +397,14 @@
           "order": 99,
           "_comment_summary": "DRAFT: Generated from repo README. Review and edit as needed.",
           "summary": "An end-to-end data science capstone project predicting airline ticket fares from historical travel data. Implements feature engineering across flight parameters, evaluates ensemble regressor algorithms, and includes a local dashboard for fare estimation.",
-          "filterCategory": "Data Science"
+          "filterCategory": "Data Science",
+          "pushed_at": "2026-09-12T04:45:19Z",
+          "stargazers_count": 0,
+          "languageBytes": {
+            "Jupyter Notebook": 1371102,
+            "Python": 30797,
+            "CSS": 9299
+          }
         }
       ]
     }

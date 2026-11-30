@@ -31,14 +31,14 @@ export default function BentoCard({
   onClick,
   ...rest
 }) {
-  // Normalize span configuration
-  const desktopCols = typeof span.cols === 'object' ? span.cols.desktop : (span.cols || span.col || 4);
-  const tabletCols = typeof span.cols === 'object' ? span.cols.tablet : (span.tabletCol || 6);
-  const mobileCols = typeof span.cols === 'object' ? span.cols.mobile : 1;
+  // Normalize span configuration supporting both span={{ cols: { desktop: 7 } }} and span={{ desktop: { cols: 7 } }}
+  const desktopCols = span?.cols?.desktop ?? span?.desktop?.cols ?? span?.cols ?? span?.col ?? 4;
+  const tabletCols = span?.cols?.tablet ?? span?.tablet?.cols ?? span?.tabletCol ?? 6;
+  const mobileCols = span?.cols?.mobile ?? span?.mobile?.cols ?? span?.mobileCol ?? 1;
 
-  const desktopRows = typeof span.rows === 'object' ? span.rows.desktop : (span.rows || span.row || 1);
-  const tabletRows = typeof span.rows === 'object' ? span.rows.tablet : (span.tabletRow || 1);
-  const mobileRows = typeof span.rows === 'object' ? span.rows.mobile : 1;
+  const desktopRows = span?.rows?.desktop ?? span?.desktop?.rows ?? span?.rows ?? span?.row ?? 1;
+  const tabletRows = span?.rows?.tablet ?? span?.tablet?.rows ?? span?.tabletRow ?? 1;
+  const mobileRows = span?.rows?.mobile ?? span?.mobile?.rows ?? span?.mobileRow ?? 1;
 
   // Unique class identifier for responsive grid spans
   const spanStyle = {
