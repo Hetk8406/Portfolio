@@ -30,64 +30,86 @@ export default function Home() {
   const socialLinks = personalInfo?.socialLinks || {};
   const repos = profileData?.github?.repositories || [];
 
-  // Top featured project and 3 variant projects
-  const featuredProject = repos[0] || {
+  // Pick projects by featured + order (not positional repos[0], repos[1])
+  const featuredRepos = [...repos]
+    .filter((r) => r.featured)
+    .sort((a, b) => (a.order || 99) - (b.order || 99));
+
+  const featuredProject = featuredRepos[0] || repos[0] || {
     name: "QuantCore",
+    category: "Machine Learning Engineering",
     description: "Predicting Indian stock market prices using machine learning algorithms.",
     url: "https://github.com/Hetk8406/QuantCore",
     languages: { JavaScript: 79.7, Python: 17.1, CSS: 2.1 }
   };
 
-  const projectImageLed = repos[1] || {
+  const projectImageLed = featuredRepos[1] || repos[1] || {
     name: "LegalPal",
+    category: "Web Apps",
     description: "Organization housing the complete full-stack infrastructure for the LAWYER.AI legal assistance platform.",
     url: "https://github.com/Hetk8406/LegalPal",
     languages: { JavaScript: 98.9, Python: 0.8 }
   };
 
-  const projectTextLed = repos[2] || {
+  const projectTextLed = featuredRepos[2] || repos[2] || {
     name: "Finora",
+    category: "Mobile Apps",
     description: "Personal finance management and tracking application designed for mobile devices.",
     url: "https://github.com/Hetk8406/Finora",
     languages: { Dart: 58.2, "C++": 20.1, CMake: 15.5 }
   };
 
-  const projectLanguageLed = repos[3] || {
-    name: "RiceLeaf Disease Detection",
-    description: "Deep Learning image classification system identifying crop diseases in rice leaves to aid agricultural diagnostics.",
-    url: "https://github.com/Hetk8406/RiceLeaf-Disease-Detection",
-    languages: { "Jupyter Notebook": 97.2, Python: 2.6 }
+  const projectLanguageLed = featuredRepos[3] || repos[3] || {
+    name: "Sign Language Detection",
+    category: "Artificial Intelligence (AI)",
+    description: "Computer Vision & Deep Learning system classifying sign language gestures in real time using neural networks.",
+    url: "https://github.com/Hetk8406/AI-Project--Sign-Language",
+    languages: { "Jupyter Notebook": 99.7, Python: 0.3 }
   };
 
-  // Build aggregate GitHub statistics from existing static data (no client-side API calls)
+  // Education period from profile data
+  const academicPeriod = profileData?.linkedin?.education?.[0]?.period;
+
+  // Language mix across repositories (Average percentage from build-time fetched repository data)
   const totalRepos = repos.length;
-  const langAggregate = {};
+  const langTotals = {};
+  let reposWithLangs = 0;
   repos.forEach((repo) => {
-    if (repo.languages) {
+    if (repo.languages && Object.keys(repo.languages).length > 0) {
+      reposWithLangs++;
       Object.entries(repo.languages).forEach(([lang, pct]) => {
-        langAggregate[lang] = (langAggregate[lang] || 0) + pct;
+        langTotals[lang] = (langTotals[lang] || 0) + pct;
       });
     }
   });
 
-  const totalPoints = Object.values(langAggregate).reduce((a, b) => a + b, 0);
-  const topLanguages = Object.entries(langAggregate)
-    .map(([lang, points]) => ({
+  const topLanguages = Object.entries(langTotals)
+    .map(([lang, sum]) => ({
       name: lang,
-      pct: totalPoints > 0 ? ((points / totalPoints) * 100).toFixed(1) : 0,
+      pct: parseFloat((sum / (reposWithLangs || 1)).toFixed(1))
     }))
     .sort((a, b) => b.pct - a.pct)
     .slice(0, 5);
 
-  const languageColors = {
-    Python: '#3572A5',
-    'Jupyter Notebook': '#DA5B0B',
-    JavaScript: '#F1E05A',
-    Dart: '#00B4AB',
-    HTML: '#E34C26',
-    CSS: '#563D7C',
-    'C++': '#F34B7D',
-    CMake: '#CCC',
+  // Muted 5-step palette built from tokens (brass, steel blue, paper at different opacities)
+  const mutedTokenPalette = [
+    '#B8862F',                   // Step 1: Brass primary
+    '#5B7B9A',                   // Step 2: Steel blue
+    'rgba(237, 234, 224, 0.75)', // Step 3: Paper 75%
+    'rgba(91, 123, 154, 0.65)',  // Step 4: Steel blue 65%
+    'rgba(237, 234, 224, 0.35)', // Step 5: Paper 35%
+  ];
+
+  // 3 most recently pushed repositories
+  const recentlyPushedRepos = [...repos]
+    .filter((r) => r.pushed_at)
+    .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
+    .slice(0, 3);
+
+  const formatPushDate = (dateStr) => {
+    if (!dateStr) return '';
+    const d = new Date(dateStr);
+    return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
   };
 
   // State for email clipboard copy
@@ -189,7 +211,7 @@ export default function Home() {
                 Building systems that learn. Creating narratives that explore memory, loops, and entropy.
               </h1>
 
-              {/* Existing bio text from HeroSection.jsx reused unchanged */}
+              {/* Bio text with plain inline brass links */}
               <p
                 className="font-sans"
                 style={{
@@ -200,7 +222,25 @@ export default function Home() {
                   maxWidth: '680px'
                 }}
               >
-                Het Kikani crafts high-performance full-stack architectures, integrates predictive machine learning models, and authors sci-fi literature exploring recursive identity and thermodynamic decay.
+                I&apos;m Het, a B.Tech student in Computer Science (Data Science) in Ahmedabad. I build machine learning and web projects, like{' '}
+                <a
+                  href="https://github.com/Hetk8406/QuantCore"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bento-bio-link"
+                >
+                  QuantCore
+                </a>
+                , a stock forecasting tool for Indian and global markets, and{' '}
+                <a
+                  href="https://github.com/Hetk8406/LegalPal"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bento-bio-link"
+                >
+                  LegalPal
+                </a>
+                , an AI assistant for Indian law. I also write the Ananta duology, two sci-fi novels about memory, loops and entropy.
               </p>
             </div>
 
@@ -289,16 +329,21 @@ export default function Home() {
               3. Now Tile (4 cols x 2 rows desktop | 6 cols tablet | 1 col mobile)
               ================================================================= */}
           <BentoCard
+            as="a"
+            href="https://github.com/Hetk8406/QuantCore"
+            target="_blank"
+            rel="noreferrer"
             span={{
               cols: { desktop: 4, tablet: 6, mobile: 1 },
               rows: { desktop: 2, tablet: 1, mobile: 1 }
             }}
             padding="md"
-            hover="subtle"
+            hover="border"
             style={{
               display: 'flex',
               flexDirection: 'column',
-              justifyContent: 'space-between'
+              justifyContent: 'space-between',
+              textDecoration: 'none'
             }}
           >
             <div>
@@ -330,7 +375,7 @@ export default function Home() {
                   marginBottom: '12px'
                 }}
               >
-                Current Focus & Projects
+                Current Focus &amp; Projects
               </h2>
               <p
                 className="font-sans"
@@ -340,22 +385,24 @@ export default function Home() {
                   color: 'var(--text-secondary, rgba(237, 234, 224, 0.72))'
                 }}
               >
-                Studying CSE (Data Science). Building &#123;&#123;current projects&#125;&#125;.
+                Building QuantCore, my stock market predictor for Indian and international markets. Studying CSE (Data Science).
               </p>
             </div>
 
-            <div
-              className="font-mono"
-              style={{
-                fontSize: '11px',
-                color: 'var(--color-text-muted)',
-                borderTop: '1px solid var(--border-subtle)',
-                paddingTop: '10px',
-                marginTop: '16px'
-              }}
-            >
-              Academic Year: 2025 – Present
-            </div>
+            {academicPeriod && (
+              <div
+                className="font-mono"
+                style={{
+                  fontSize: '11px',
+                  color: 'var(--color-text-muted)',
+                  borderTop: '1px solid var(--border-subtle)',
+                  paddingTop: '10px',
+                  marginTop: '16px'
+                }}
+              >
+                Academic: {academicPeriod}
+              </div>
+            )}
           </BentoCard>
 
           {/* =================================================================
@@ -410,7 +457,7 @@ export default function Home() {
                       textTransform: 'uppercase'
                     }}
                   >
-                    Featured Repository
+                    {featuredProject.category || "Featured Repository"}
                   </span>
                   <ArrowUpRight size={16} color="var(--color-accent, #B8862F)" />
                 </div>
@@ -548,7 +595,7 @@ export default function Home() {
                     textTransform: 'uppercase'
                   }}
                 >
-                  Mobile Repository
+                  {projectTextLed.category || "Mobile Apps"}
                 </span>
                 <ArrowUpRight size={14} color="var(--color-accent, #B8862F)" />
               </div>
@@ -612,7 +659,7 @@ export default function Home() {
                     textTransform: 'uppercase'
                   }}
                 >
-                  Data Science &amp; ML
+                  {projectLanguageLed.category || "Data Science"}
                 </span>
                 <ArrowUpRight size={14} color="var(--color-accent, #B8862F)" />
               </div>
@@ -628,12 +675,12 @@ export default function Home() {
             <div>
               <div style={{ display: 'flex', height: '6px', borderRadius: '3px', overflow: 'hidden', background: 'var(--color-raised, #242838)', marginBottom: '8px' }}>
                 {projectLanguageLed.languages &&
-                  Object.entries(projectLanguageLed.languages).map(([lang, pct]) => (
+                  Object.entries(projectLanguageLed.languages).map(([lang, pct], idx) => (
                     <div
                       key={lang}
                       style={{
                         width: `${pct}%`,
-                        background: languageColors[lang] || 'var(--color-accent, #B8862F)',
+                        background: mutedTokenPalette[idx % mutedTokenPalette.length],
                         height: '100%'
                       }}
                       title={`${lang}: ${pct}%`}
@@ -642,9 +689,9 @@ export default function Home() {
               </div>
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                 {projectLanguageLed.languages &&
-                  Object.entries(projectLanguageLed.languages).slice(0, 2).map(([lang, pct]) => (
+                  Object.entries(projectLanguageLed.languages).slice(0, 2).map(([lang, pct], idx) => (
                     <span key={lang} className="font-mono" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
-                      <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: languageColors[lang] || '#888', marginRight: '4px' }} />
+                      <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: mutedTokenPalette[idx % mutedTokenPalette.length], marginRight: '4px' }} />
                       {lang} ({pct}%)
                     </span>
                   ))}
@@ -814,7 +861,7 @@ export default function Home() {
                       textTransform: 'uppercase'
                     }}
                   >
-                    GitHub Snapshot (Build-Time Data)
+                    GitHub
                   </span>
                 </div>
                 <ArrowUpRight size={14} color="var(--color-accent, #B8862F)" />
@@ -829,14 +876,17 @@ export default function Home() {
                 </span>
               </div>
 
-              {/* Language Breakdown Bar */}
+              {/* Languages across repos (Average percentage from build-time fetched repository data) */}
+              <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginBottom: '6px' }} className="font-sans">
+                Languages across repos (Average)
+              </div>
               <div style={{ display: 'flex', height: '6px', borderRadius: '3px', overflow: 'hidden', background: 'var(--color-raised, #242838)', marginBottom: '8px' }}>
-                {topLanguages.map((item) => (
+                {topLanguages.map((item, idx) => (
                   <div
                     key={item.name}
                     style={{
                       width: `${item.pct}%`,
-                      background: languageColors[item.name] || 'var(--color-secondary, #5B7B9A)',
+                      background: mutedTokenPalette[idx % mutedTokenPalette.length],
                       height: '100%'
                     }}
                     title={`${item.name}: ${item.pct}%`}
@@ -846,18 +896,20 @@ export default function Home() {
 
               {/* Language Chips */}
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                {topLanguages.map((item) => (
+                {topLanguages.map((item, idx) => (
                   <span key={item.name} className="font-mono" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
-                    <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: languageColors[item.name] || '#888', marginRight: '4px' }} />
+                    <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: mutedTokenPalette[idx % mutedTokenPalette.length], marginRight: '4px' }} />
                     {item.name} {item.pct}%
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="font-sans" style={{ fontSize: '11.5px', color: 'var(--color-secondary, #5B7B9A)', marginTop: '12px' }}>
-              Recently committed: {repos.slice(0, 3).map(r => r.name).join(', ')}
-            </div>
+            {recentlyPushedRepos.length > 0 && (
+              <div className="font-sans" style={{ fontSize: '11.5px', color: 'var(--color-secondary, #5B7B9A)', marginTop: '12px' }}>
+                Recently pushed: {recentlyPushedRepos.map(r => `${r.name} (${formatPushDate(r.pushed_at)})`).join(' • ')}
+              </div>
+            )}
           </BentoCard>
 
           {/* =================================================================
@@ -995,6 +1047,15 @@ export default function Home() {
 
       {/* Responsive Inline Tweak Rules */}
       <style>{`
+        .bento-bio-link {
+          color: var(--color-accent, #B8862F);
+          text-decoration: none;
+          transition: text-decoration 150ms ease;
+        }
+        .bento-bio-link:hover {
+          text-decoration: underline;
+        }
+
         .bento-contact-btn:hover {
           border-color: var(--color-accent, #B8862F) !important;
           color: var(--color-text, #EDEAE0) !important;

@@ -1,11 +1,8 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Github, Linkedin, Mail, MapPin, Instagram, Twitter, Send } from 'lucide-react';
-import WordReveal from './WordReveal';
-import { useMagnetic } from '../hooks/useMagnetic';
 
 const ContactFooter = ({ userData }) => {
-  const submitBtnRef = useMagnetic(0.12);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -58,7 +55,7 @@ const ContactFooter = ({ userData }) => {
         <div style={{ textAlign: 'center', marginBottom: '80px' }}>
           <span className="section-tag">Connection</span>
           <h2 className="font-heading" style={{ fontSize: 'clamp(32px, 5vw, 48px)', lineHeight: '1.1', marginBottom: '16px' }}>
-            <WordReveal text="Let's Build Something Memorable" />
+            Let&apos;s Build Something Memorable
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '15px', maxWidth: '550px', margin: '0 auto', fontWeight: '300' }}>
             Initiate a collaboration, discuss machine learning systems, or talk about philosophical loops.
@@ -166,7 +163,6 @@ const ContactFooter = ({ userData }) => {
 
               <div style={{ display: 'flex' }}>
                 <motion.button
-                  ref={submitBtnRef}
                   type="submit"
                   disabled={isSubmitting}
                   whileHover={{

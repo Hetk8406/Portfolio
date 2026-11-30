@@ -19,14 +19,18 @@ function warn(...args) {
 
 function fetchJson(url) {
   return new Promise((resolve, reject) => {
-    const options = {
-      headers: {
-        'User-Agent': 'portfolio-updater-script'
-      }
+    const headers = {
+      'User-Agent': 'portfolio-updater-script'
     };
+    const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+    if (token) {
+      headers['Authorization'] = `token ${token}`;
+    }
+    const options = { headers };
+
     https.get(url, options, (res) => {
       if (res.statusCode !== 200) {
-        reject(new Error(`Failed to fetch: ${res.statusCode}`));
+        reject(new Error(`HTTP ${res.statusCode}`));
         return;
       }
       let data = '';
@@ -45,7 +49,7 @@ function fetchJson(url) {
 }
 
 async function run() {
-  log('Fetching GitHub repository languages...');
+  log('Fetching GitHub repository metadata & languages...');
   if (!fs.existsSync(DATA_FILE)) {
     console.error('Data file not found:', DATA_FILE);
     return;
@@ -66,40 +70,52 @@ async function run() {
   for (const repo of repos) {
     if (!repo.url) continue;
     const match = repo.url.match(/github\.com\/([^\/]+)\/([^\/]+)/);
-    if (!match) {
-      log(`Skipping non-repository URL: ${repo.url}`);
-      continue;
-    }
+    if (!match) continue;
 
     const owner = match[1];
     const repoName = match[2];
-    const apiUrl = `https://api.github.com/repos/${owner}/${repoName}/languages`;
 
+    // 1. Fetch Repo metadata (pushed_at, stargazers_count)
     try {
-      log(`Fetching languages for ${owner}/${repoName}...`);
-      const languages = await fetchJson(apiUrl);
-      
-      // Compute percentages
-      const total = Object.values(languages).reduce((sum, val) => sum + val, 0);
-      if (total > 0) {
-        const langPercentages = {};
-        for (const [lang, bytes] of Object.entries(languages)) {
-          langPercentages[lang] = parseFloat(((bytes / total) * 100).toFixed(1));
-        }
-        repo.languages = langPercentages;
+      const repoInfoUrl = `https://api.github.com/repos/${owner}/${repoName}`;
+      const repoInfo = await fetchJson(repoInfoUrl);
+      if (repoInfo && repoInfo.pushed_at) {
+        repo.pushed_at = repoInfo.pushed_at;
+        repo.stargazers_count = repoInfo.stargazers_count !== undefined ? repoInfo.stargazers_count : (repo.stargazers_count || 0);
         updated = true;
-        log(`Successfully fetched languages for ${repoName}:`, langPercentages);
+      }
+    } catch (err) {
+      warn(`Could not fetch metadata for ${owner}/${repoName}:`, err.message);
+      // Retain existing repo.pushed_at and repo.stargazers_count
+    }
+
+    // 2. Fetch Languages (raw byte counts & calculated percentages)
+    try {
+      const langUrl = `https://api.github.com/repos/${owner}/${repoName}/languages`;
+      const languages = await fetchJson(langUrl);
+      if (languages && typeof languages === 'object' && Object.keys(languages).length > 0) {
+        repo.languageBytes = languages;
+        const total = Object.values(languages).reduce((sum, val) => sum + val, 0);
+        if (total > 0) {
+          const langPercentages = {};
+          for (const [lang, bytes] of Object.entries(languages)) {
+            langPercentages[lang] = parseFloat(((bytes / total) * 100).toFixed(1));
+          }
+          repo.languages = langPercentages;
+        }
+        updated = true;
       }
     } catch (err) {
       warn(`Could not fetch languages for ${owner}/${repoName}:`, err.message);
+      // Retain existing repo.languages and repo.languageBytes
     }
   }
 
   if (updated) {
     fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2), 'utf8');
-    log('Successfully updated userProfileData.json with GitHub languages!');
+    log('Successfully updated userProfileData.json with GitHub data!');
   } else {
-    log('No updates written to userProfileData.json.');
+    log('No new updates written to userProfileData.json (preserved existing values).');
   }
 }
 

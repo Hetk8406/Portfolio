@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Eye, Download, X, ArrowLeft, ArrowRight, BookOpen, Clock, FileText, Globe } from 'lucide-react';
 import Link from 'next/link';
-import WordReveal from './WordReveal';
 import { BentoGrid, BentoCard } from './bento';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';

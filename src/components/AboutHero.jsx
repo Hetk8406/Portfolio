@@ -1,6 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Github, Linkedin, Twitter, Mail, Download, ArrowRight, ExternalLink, Database, Server, Cpu, CheckCircle2, FileText } from 'lucide-react';
+import { Github, Linkedin, Twitter, Mail, Download, ArrowRight, ExternalLink, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
 import BentoGrid from './bento/BentoGrid';
 import BentoCard from './bento/BentoCard';
@@ -74,6 +73,7 @@ const AboutHero = ({ userData, isSummary }) => {
 
               {/* Bio Paragraph */}
               <p
+                className="font-sans"
                 style={{
                   fontSize: '15px',
                   lineHeight: '1.7',
@@ -83,7 +83,25 @@ const AboutHero = ({ userData, isSummary }) => {
                   marginBottom: '24px'
                 }}
               >
-                I specialize in building scalable web applications and exploring predictive systems through Machine Learning &amp; Data Science. I focus on creating high-performance codebases, structured backend layers, and training regression models for complex analytics.
+                I&apos;m Het, a B.Tech student in Computer Science (Data Science) in Ahmedabad. I build machine learning and web projects, like{' '}
+                <a
+                  href="https://github.com/Hetk8406/QuantCore"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="about-bio-link"
+                >
+                  QuantCore
+                </a>
+                , a stock forecasting tool for Indian and global markets, and{' '}
+                <a
+                  href="https://github.com/Hetk8406/LegalPal"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="about-bio-link"
+                >
+                  LegalPal
+                </a>
+                , an AI assistant for Indian law. I also write the Ananta duology, two sci-fi novels about memory, loops and entropy.
               </p>
 
               {/* Academic & Location Grounding (No fake employment/years claims) */}
@@ -276,7 +294,7 @@ const AboutHero = ({ userData, isSummary }) => {
             </div>
           </BentoCard>
 
-          {/* Right Bento Tile: Concrete Technical Artifact — LegalPal Before/After Architecture */}
+          {/* Right Bento Tile: Technical Project Architecture — LegalPal (Grounded in repo README) */}
           <BentoCard
             span={{
               desktop: { cols: 5, rows: 2 },
@@ -300,7 +318,7 @@ const AboutHero = ({ userData, isSummary }) => {
                     textTransform: 'uppercase'
                   }}
                 >
-                  Project Artifact — LegalPal
+                  Project Architecture — LegalPal
                 </span>
                 <a
                   href="https://github.com/Hetk8406/LegalPal"
@@ -328,87 +346,110 @@ const AboutHero = ({ userData, isSummary }) => {
                   marginBottom: '6px'
                 }}
               >
-                Statutory Retrieval Optimization
+                AI Legal Companion Platform
               </h2>
               <p
                 style={{
                   fontSize: '13px',
                   lineHeight: '1.5',
                   color: 'var(--color-text-muted, rgba(237, 234, 224, 0.7))',
-                  marginBottom: '20px'
+                  marginBottom: '18px'
                 }}
               >
-                Engineering notes on refactoring the Lawyer.AI core document search pipeline from raw text scanning to chunked vector retrieval.
+                Full-stack legal tech ecosystem providing AI consultation, document risk assessment, IPC statutory search, and virtual courtroom simulations.
               </p>
 
-              {/* Before vs After Comparison Grid */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '20px' }}>
-                {/* Before Card */}
+              {/* Monorepo Architecture Modules (from LegalPal README) */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '18px' }}>
                 <div
                   style={{
-                    padding: '12px 14px',
-                    background: 'rgba(239, 68, 68, 0.04)',
-                    border: '1px solid rgba(239, 68, 68, 0.15)',
+                    padding: '10px 12px',
+                    background: 'var(--color-raised, #242838)',
+                    border: '1px solid var(--border-subtle)',
                     borderRadius: '8px'
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '3px' }}>
                     <span
                       className="font-sans"
                       style={{
-                        fontSize: '10.5px',
+                        fontSize: '11px',
                         fontWeight: 600,
-                        color: 'rgba(239, 68, 68, 0.85)',
-                        letterSpacing: '0.08em',
-                        fontVariantCaps: 'all-small-caps',
-                        textTransform: 'uppercase'
+                        color: 'var(--color-text, #EDEAE0)',
+                        letterSpacing: '0.04em'
                       }}
                     >
-                      Baseline: Unindexed Corpus Scan
+                      /client — Client Interface
                     </span>
-                    <span className="font-mono" style={{ fontSize: '10px', color: 'rgba(239, 68, 68, 0.7)' }}>
-                      Latency: ~1,840ms
+                    <span className="font-mono" style={{ fontSize: '10px', color: 'var(--color-secondary, #5B7B9A)' }}>
+                      React + Vite
                     </span>
                   </div>
-                  <p style={{ fontSize: '12px', color: 'var(--color-text-muted)', lineHeight: '1.45', margin: 0 }}>
-                    Full sequential regex scanning over unsegmented Indian legal codes. High memory utilization and latency spikes on concurrent user queries.
+                  <p style={{ fontSize: '12px', color: 'var(--color-text-muted)', lineHeight: '1.4', margin: 0 }}>
+                    Styled-Components interface with consultation chat, document viewer, and mock trial flows.
                   </p>
                 </div>
 
-                {/* After Card */}
                 <div
                   style={{
-                    padding: '12px 14px',
-                    background: 'rgba(184, 134, 47, 0.05)',
-                    border: '1px solid rgba(184, 134, 47, 0.25)',
+                    padding: '10px 12px',
+                    background: 'var(--color-raised, #242838)',
+                    border: '1px solid var(--border-subtle)',
                     borderRadius: '8px'
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '3px' }}>
                     <span
                       className="font-sans"
                       style={{
-                        fontSize: '10.5px',
+                        fontSize: '11px',
                         fontWeight: 600,
-                        color: 'var(--color-accent, #B8862F)',
-                        letterSpacing: '0.08em',
-                        fontVariantCaps: 'all-small-caps',
-                        textTransform: 'uppercase'
+                        color: 'var(--color-text, #EDEAE0)',
+                        letterSpacing: '0.04em'
                       }}
                     >
-                      Optimized: Semantic Vector Index
+                      /server — Backend Services
                     </span>
-                    <span className="font-mono" style={{ fontSize: '10px', color: 'var(--color-accent, #B8862F)' }}>
-                      Latency: &lt; 210ms
+                    <span className="font-mono" style={{ fontSize: '10px', color: 'var(--color-secondary, #5B7B9A)' }}>
+                      Node.js + Express
                     </span>
                   </div>
-                  <p style={{ fontSize: '12px', color: 'var(--color-text, #EDEAE0)', lineHeight: '1.45', margin: 0 }}>
-                    Statutory articles tokenized and chunked with vector embeddings. Cached schema middleware and sub-second retrieval across statutory precedents.
+                  <p style={{ fontSize: '12px', color: 'var(--color-text-muted)', lineHeight: '1.4', margin: 0 }}>
+                    Modular REST API connected to MongoDB, JWT authentication, and Gemini LLM integrations.
+                  </p>
+                </div>
+
+                <div
+                  style={{
+                    padding: '10px 12px',
+                    background: 'var(--color-raised, #242838)',
+                    border: '1px solid var(--border-subtle)',
+                    borderRadius: '8px'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '3px' }}>
+                    <span
+                      className="font-sans"
+                      style={{
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        color: 'var(--color-text, #EDEAE0)',
+                        letterSpacing: '0.04em'
+                      }}
+                    >
+                      /models — Processing Layer
+                    </span>
+                    <span className="font-mono" style={{ fontSize: '10px', color: 'var(--color-accent, #B8862F)' }}>
+                      Legal ML &amp; IPC
+                    </span>
+                  </div>
+                  <p style={{ fontSize: '12px', color: 'var(--color-text-muted)', lineHeight: '1.4', margin: 0 }}>
+                    Document clause extraction, risk assessment logic, and Indian Penal Code search modules.
                   </p>
                 </div>
               </div>
 
-              {/* Architecture Pipeline Flow Diagram */}
+              {/* Core Feature Tags (from README) */}
               <div>
                 <span
                   className="font-sans"
@@ -423,41 +464,30 @@ const AboutHero = ({ userData, isSummary }) => {
                     marginBottom: '8px'
                   }}
                 >
-                  Pipeline Flow
+                  Core Platform Features
                 </span>
-
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(4, 1fr)',
-                    gap: '6px',
-                    background: 'var(--color-base, #13151C)',
-                    padding: '10px',
-                    borderRadius: '8px',
-                    border: '1px solid var(--border-subtle)'
-                  }}
-                >
-                  <div style={diagramNodeStyle}>
-                    <FileText size={13} style={{ color: 'var(--color-secondary, #5B7B9A)' }} />
-                    <span style={diagramNodeTextStyle}>Client Query</span>
-                  </div>
-                  <div style={diagramNodeStyle}>
-                    <Server size={13} style={{ color: 'var(--color-secondary, #5B7B9A)' }} />
-                    <span style={diagramNodeTextStyle}>API Router</span>
-                  </div>
-                  <div style={diagramNodeStyle}>
-                    <Database size={13} style={{ color: 'var(--color-accent, #B8862F)' }} />
-                    <span style={diagramNodeTextStyle}>Vector Index</span>
-                  </div>
-                  <div style={diagramNodeStyle}>
-                    <Cpu size={13} style={{ color: 'var(--color-accent, #B8862F)' }} />
-                    <span style={diagramNodeTextStyle}>Context Match</span>
-                  </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                  {['Legal AI Chat', 'Document Analyzer', 'Virtual Courtroom', 'IPC Finder', 'Strategy Generator'].map((feat) => (
+                    <span
+                      key={feat}
+                      className="font-mono"
+                      style={{
+                        fontSize: '10px',
+                        padding: '3px 8px',
+                        borderRadius: '4px',
+                        background: 'var(--color-base, #13151C)',
+                        border: '1px solid var(--border-subtle)',
+                        color: 'var(--color-text, #EDEAE0)'
+                      }}
+                    >
+                      {feat}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
 
-            {/* Bottom Takeaway */}
+            {/* Bottom Tech Callout */}
             <div
               style={{
                 marginTop: '16px',
@@ -471,16 +501,27 @@ const AboutHero = ({ userData, isSummary }) => {
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <CheckCircle2 size={13} style={{ color: 'var(--color-accent, #B8862F)' }} />
                 <span style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>
-                  88% query latency reduction verified
+                  Monorepo full-stack architecture
                 </span>
               </div>
               <span className="font-mono" style={{ fontSize: '10px', color: 'var(--color-secondary, #5B7B9A)' }}>
-                JavaScript / Python
+                React / Node / MongoDB
               </span>
             </div>
           </BentoCard>
         </BentoGrid>
       </div>
+
+      <style>{`
+        .about-bio-link {
+          color: var(--color-accent, #B8862F);
+          text-decoration: none;
+          transition: text-decoration 150ms ease;
+        }
+        .about-bio-link:hover {
+          text-decoration: underline;
+        }
+      `}</style>
     </section>
   );
 };
@@ -497,26 +538,6 @@ const socialLinkStyle = {
   justifyContent: 'center',
   textDecoration: 'none',
   transition: 'border-color 0.2s, color 0.2s'
-};
-
-const diagramNodeStyle = {
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  justifyContent: 'center',
-  gap: '4px',
-  padding: '6px 4px',
-  background: 'var(--color-panel, #1C1F2B)',
-  borderRadius: '6px',
-  border: '1px solid var(--border-subtle)',
-  textAlign: 'center'
-};
-
-const diagramNodeTextStyle = {
-  fontSize: '9.5px',
-  fontWeight: 500,
-  color: 'var(--color-text, #EDEAE0)',
-  lineHeight: '1.2'
 };
 
 export default AboutHero;
