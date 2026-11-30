@@ -67,29 +67,28 @@ export default function Home() {
     languages: { "Jupyter Notebook": 99.7, Python: 0.3 }
   };
 
-  // Education period from profile data
-  const academicPeriod = profileData?.linkedin?.education?.[0]?.period;
+  // Education start date dynamically from education data
+  const eduPeriod = profileData?.linkedin?.education?.[0]?.period || '';
+  const studyStartDate = eduPeriod.includes('-')
+    ? eduPeriod.split('-')[0].trim()
+    : (eduPeriod || 'Jul 2025');
 
-  // Language mix across repositories (Average percentage from build-time fetched repository data)
-  const totalRepos = repos.length;
-  const langTotals = {};
-  let reposWithLangs = 0;
-  repos.forEach((repo) => {
-    if (repo.languages && Object.keys(repo.languages).length > 0) {
-      reposWithLangs++;
-      Object.entries(repo.languages).forEach(([lang, pct]) => {
-        langTotals[lang] = (langTotals[lang] || 0) + pct;
-      });
+  // Category counts for Projects by Area tile
+  const categoryOrder = [
+    "Data Science",
+    "Machine Learning Engineering",
+    "AI",
+    "Web Apps",
+    "Mobile Apps"
+  ];
+
+  const categoryCounts = repos.reduce((acc, repo) => {
+    const cat = repo.filterCategory;
+    if (cat) {
+      acc[cat] = (acc[cat] || 0) + 1;
     }
-  });
-
-  const topLanguages = Object.entries(langTotals)
-    .map(([lang, sum]) => ({
-      name: lang,
-      pct: parseFloat((sum / (reposWithLangs || 1)).toFixed(1))
-    }))
-    .sort((a, b) => b.pct - a.pct)
-    .slice(0, 5);
+    return acc;
+  }, {});
 
   // Muted 5-step palette built from tokens (brass, steel blue, paper at different opacities)
   const mutedTokenPalette = [
@@ -99,18 +98,6 @@ export default function Home() {
     'rgba(91, 123, 154, 0.65)',  // Step 4: Steel blue 65%
     'rgba(237, 234, 224, 0.35)', // Step 5: Paper 35%
   ];
-
-  // 3 most recently pushed repositories
-  const recentlyPushedRepos = [...repos]
-    .filter((r) => r.pushed_at)
-    .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
-    .slice(0, 3);
-
-  const formatPushDate = (dateStr) => {
-    if (!dateStr) return '';
-    const d = new Date(dateStr);
-    return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-  };
 
   // State for email clipboard copy
   const [copied, setCopied] = useState(false);
@@ -135,6 +122,8 @@ export default function Home() {
       touchMultiplier: 1.5,
     });
 
+    window.__lenis = lenis;
+
     function raf(time) {
       lenis.raf(time);
       requestAnimationFrame(raf);
@@ -142,7 +131,29 @@ export default function Home() {
 
     requestAnimationFrame(raf);
 
+    // Initial hash scroll handling (e.g. landing on /#contact)
+    if (window.location.hash) {
+      const target = document.querySelector(window.location.hash);
+      if (target) {
+        setTimeout(() => {
+          lenis.scrollTo(target, { offset: -90 });
+        }, 250);
+      }
+    }
+
+    const handleHashChange = () => {
+      if (window.location.hash) {
+        const target = document.querySelector(window.location.hash);
+        if (target) {
+          lenis.scrollTo(target, { offset: -90 });
+        }
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+
     return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+      window.__lenis = null;
       lenis.destroy();
     };
   }, []);
@@ -329,21 +340,17 @@ export default function Home() {
               3. Now Tile (4 cols x 2 rows desktop | 6 cols tablet | 1 col mobile)
               ================================================================= */}
           <BentoCard
-            as="a"
-            href="https://github.com/Hetk8406/QuantCore"
-            target="_blank"
-            rel="noreferrer"
             span={{
               cols: { desktop: 4, tablet: 6, mobile: 1 },
               rows: { desktop: 2, tablet: 1, mobile: 1 }
             }}
             padding="md"
-            hover="border"
+            hover="subtle"
             style={{
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
-              textDecoration: 'none'
+              minHeight: '260px'
             }}
           >
             <div>
@@ -356,7 +363,7 @@ export default function Home() {
                   letterSpacing: '0.08em',
                   fontVariantCaps: 'all-small-caps',
                   textTransform: 'uppercase',
-                  marginBottom: '12px',
+                  marginBottom: '20px',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px'
@@ -365,44 +372,63 @@ export default function Home() {
                 <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--color-accent, #B8862F)' }} />
                 Now
               </div>
-              <h2
-                className="font-serif"
-                style={{
-                  fontSize: '19px',
-                  fontWeight: '400',
-                  color: 'var(--color-text, #EDEAE0)',
-                  lineHeight: '1.3',
-                  marginBottom: '12px'
-                }}
-              >
-                Current Focus &amp; Projects
-              </h2>
-              <p
-                className="font-sans"
-                style={{
-                  fontSize: '14px',
-                  lineHeight: '1.6',
-                  color: 'var(--text-secondary, rgba(237, 234, 224, 0.72))'
-                }}
-              >
-                Building QuantCore, my stock market predictor for Indian and international markets. Studying CSE (Data Science).
-              </p>
-            </div>
 
-            {academicPeriod && (
-              <div
-                className="font-mono"
-                style={{
-                  fontSize: '11px',
-                  color: 'var(--color-text-muted)',
-                  borderTop: '1px solid var(--border-subtle)',
-                  paddingTop: '10px',
-                  marginTop: '16px'
-                }}
-              >
-                Academic: {academicPeriod}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                <div>
+                  <div
+                    className="font-sans"
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: '600',
+                      color: 'var(--color-secondary, #5B7B9A)',
+                      letterSpacing: '0.06em',
+                      fontVariantCaps: 'all-small-caps',
+                      textTransform: 'uppercase',
+                      marginBottom: '4px'
+                    }}
+                  >
+                    Building
+                  </div>
+                  <div
+                    className="font-sans"
+                    style={{
+                      fontSize: '14px',
+                      lineHeight: '1.5',
+                      color: 'var(--color-text, #EDEAE0)'
+                    }}
+                  >
+                    QuantCore, a stock market predictor
+                  </div>
+                </div>
+
+                <div>
+                  <div
+                    className="font-sans"
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: '600',
+                      color: 'var(--color-secondary, #5B7B9A)',
+                      letterSpacing: '0.06em',
+                      fontVariantCaps: 'all-small-caps',
+                      textTransform: 'uppercase',
+                      marginBottom: '4px'
+                    }}
+                  >
+                    Studying
+                  </div>
+                  <div
+                    className="font-sans"
+                    style={{
+                      fontSize: '14px',
+                      lineHeight: '1.5',
+                      color: 'var(--color-text, #EDEAE0)'
+                    }}
+                  >
+                    B.Tech CSE (Data Science), since {studyStartDate}
+                  </div>
+                </div>
               </div>
-            )}
+            </div>
           </BentoCard>
 
           {/* =================================================================
@@ -828,88 +854,87 @@ export default function Home() {
           </BentoCard>
 
           {/* =================================================================
-              9. GitHub Activity Tile (6 cols x 2 rows desktop | 6 cols tablet | 1 col mobile)
+              9. Projects by Area Tile (6 cols x 2 rows desktop | 6 cols tablet | 1 col mobile)
               ================================================================= */}
           <BentoCard
-            as="a"
-            href={personalInfo?.socialLinks?.github || "https://github.com/Hetk8406"}
             span={{
               cols: { desktop: 6, tablet: 6, mobile: 1 },
               rows: { desktop: 2, tablet: 1, mobile: 1 }
             }}
             padding="md"
-            hover="border"
+            hover="subtle"
             style={{
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
-              minHeight: '210px'
+              minHeight: '260px'
             }}
           >
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Github size={16} color="var(--color-secondary, #5B7B9A)" />
-                  <span
-                    className="font-sans"
+              <div
+                className="font-sans"
+                style={{
+                  fontSize: '11px',
+                  fontWeight: '600',
+                  color: 'var(--color-secondary, #5B7B9A)',
+                  letterSpacing: '0.08em',
+                  fontVariantCaps: 'all-small-caps',
+                  textTransform: 'uppercase',
+                  marginBottom: '16px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px'
+                }}
+              >
+                <Layers size={13} color="var(--color-secondary, #5B7B9A)" />
+                Projects by area
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column' }}>
+                {categoryOrder.map((cat, idx) => (
+                  <Link
+                    key={cat}
+                    href={`/projects?category=${encodeURIComponent(cat)}`}
+                    className="font-sans bento-category-row"
                     style={{
-                      fontSize: '11px',
-                      fontWeight: '600',
-                      color: 'var(--color-secondary, #5B7B9A)',
-                      letterSpacing: '0.08em',
-                      fontVariantCaps: 'all-small-caps',
-                      textTransform: 'uppercase'
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '8px 0',
+                      textDecoration: 'none',
+                      borderBottom: idx < categoryOrder.length - 1 ? '1px solid var(--border-subtle)' : 'none',
+                      transition: 'all 0.2s ease'
                     }}
                   >
-                    GitHub
-                  </span>
-                </div>
-                <ArrowUpRight size={14} color="var(--color-accent, #B8862F)" />
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', marginBottom: '12px' }}>
-                <span className="font-serif" style={{ fontSize: '28px', color: 'var(--color-text, #EDEAE0)', fontWeight: '400' }}>
-                  {totalRepos}
-                </span>
-                <span className="font-sans" style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-                  Public Repositories Documented
-                </span>
-              </div>
-
-              {/* Languages across repos (Average percentage from build-time fetched repository data) */}
-              <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginBottom: '6px' }} className="font-sans">
-                Languages across repos (Average)
-              </div>
-              <div style={{ display: 'flex', height: '6px', borderRadius: '3px', overflow: 'hidden', background: 'var(--color-raised, #242838)', marginBottom: '8px' }}>
-                {topLanguages.map((item, idx) => (
-                  <div
-                    key={item.name}
-                    style={{
-                      width: `${item.pct}%`,
-                      background: mutedTokenPalette[idx % mutedTokenPalette.length],
-                      height: '100%'
-                    }}
-                    title={`${item.name}: ${item.pct}%`}
-                  />
-                ))}
-              </div>
-
-              {/* Language Chips */}
-              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                {topLanguages.map((item, idx) => (
-                  <span key={item.name} className="font-mono" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
-                    <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: mutedTokenPalette[idx % mutedTokenPalette.length], marginRight: '4px' }} />
-                    {item.name} {item.pct}%
-                  </span>
+                    <span
+                      className="bento-category-name"
+                      style={{
+                        fontSize: '13.5px',
+                        color: 'var(--color-text, #EDEAE0)',
+                        transition: 'color 0.2s ease'
+                      }}
+                    >
+                      {cat}
+                    </span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <span
+                        className="font-mono"
+                        style={{
+                          fontSize: '11.5px',
+                          color: 'var(--color-secondary, #5B7B9A)',
+                          background: 'var(--color-raised, #242838)',
+                          padding: '2px 8px',
+                          borderRadius: '4px'
+                        }}
+                      >
+                        {categoryCounts[cat] || 0}
+                      </span>
+                      <ArrowUpRight size={13} color="var(--color-accent, #B8862F)" />
+                    </div>
+                  </Link>
                 ))}
               </div>
             </div>
-
-            {recentlyPushedRepos.length > 0 && (
-              <div className="font-sans" style={{ fontSize: '11.5px', color: 'var(--color-secondary, #5B7B9A)', marginTop: '12px' }}>
-                Recently pushed: {recentlyPushedRepos.map(r => `${r.name} (${formatPushDate(r.pushed_at)})`).join(' • ')}
-              </div>
-            )}
           </BentoCard>
 
           {/* =================================================================
@@ -936,6 +961,7 @@ export default function Home() {
               11. Contact Tile (12 cols x 1 row desktop | 6 cols tablet | 1 col mobile)
               ================================================================= */}
           <BentoCard
+            id="contact"
             span={{
               cols: { desktop: 12, tablet: 6, mobile: 1 },
               rows: { desktop: 1, tablet: 1, mobile: 1 }
@@ -943,6 +969,7 @@ export default function Home() {
             padding="md"
             hover="subtle"
             style={{
+              scrollMarginTop: '100px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -1059,6 +1086,10 @@ export default function Home() {
         .bento-contact-btn:hover {
           border-color: var(--color-accent, #B8862F) !important;
           color: var(--color-text, #EDEAE0) !important;
+        }
+
+        .bento-category-row:hover .bento-category-name {
+          color: var(--color-accent, #B8862F) !important;
         }
 
         @media (max-width: 868px) {

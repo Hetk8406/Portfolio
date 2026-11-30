@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useSyncExternalStore } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Github, X, FolderGit2 } from 'lucide-react';
 import ProjectScreenshot from './bento/ProjectScreenshot';
@@ -183,9 +184,28 @@ const projectMocksMap = {
 };
 
 const ProjectsGallery = ({ userData }) => {
+  const searchParams = useSearchParams();
   const repositories = userData?.github?.repositories || [];
   const [activeProject, setActiveProject] = useState(null);
-  const [activeCategory, setActiveCategory] = useState("All");
+
+  // Categories list using filterCategory with "AI"
+  const categories = [
+    "All",
+    "Data Science",
+    "Machine Learning Engineering",
+    "AI",
+    "Web Apps",
+    "Mobile Apps"
+  ];
+
+  const categoryQuery = searchParams.get('category');
+  const [selectedCategory, setSelectedCategory] = useState(null);
+
+  // If user selected a category explicitly, use it; otherwise fallback to URL searchParams query or "All"
+  const activeCategory = selectedCategory !== null
+    ? selectedCategory
+    : (categoryQuery && categories.includes(categoryQuery) ? categoryQuery : "All");
+
   const prefersReducedMotion = useSyncExternalStore(
     subscribeToReducedMotion,
     getReducedMotionSnapshot,
@@ -201,16 +221,6 @@ const ProjectsGallery = ({ userData }) => {
       screenshots: []
     }
   }));
-
-  // Categories list using filterCategory with "AI"
-  const categories = [
-    "All",
-    "Data Science",
-    "Machine Learning Engineering",
-    "AI",
-    "Web Apps",
-    "Mobile Apps"
-  ];
 
   // Helper for category matching and counts using filterCategory
   const getProjectFilterCat = (p) => p.filterCategory || (p.category === "Artificial Intelligence (AI)" ? "AI" : p.category);
@@ -314,7 +324,7 @@ const ProjectsGallery = ({ userData }) => {
             return (
               <button
                 key={cat}
-                onClick={() => setActiveCategory(cat)}
+                onClick={() => setSelectedCategory(cat)}
                 style={{
                   background: 'transparent',
                   border: 'none',
@@ -331,7 +341,7 @@ const ProjectsGallery = ({ userData }) => {
                   gap: '6px'
                 }}
               >
-                <span>{cat}</span>
+                <span>{cat}</span>{' '}
                 <span
                   style={{
                     fontSize: '11px',

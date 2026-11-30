@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from 'react';
+import React, { useEffect, Suspense } from 'react';
 import Lenis from 'lenis';
 import Navigation from '../../components/Navigation';
 import ProjectsGallery from '../../components/ProjectsGallery';
@@ -45,7 +45,9 @@ export default function ProjectsPage() {
       {/* Spacer to push content below fixed navigation */}
       <div style={{ height: '100px' }} />
 
-      <ProjectsGallery userData={profileData} />
+      <Suspense fallback={null}>
+        <ProjectsGallery userData={profileData} />
+      </Suspense>
 
       <ContactFooter userData={profileData} />
     </div>
