@@ -58,7 +58,7 @@ The visual language is grounded in an editorial midnight palette paired with age
 ├── public/                     # Static assets, book covers, resume, certificate previews
 │   ├── books/                  # Book cover art and reading samples
 │   ├── certificates/           # Credential preview screenshots
-│   └── Het Kikani Resume.pdf   # Downloadable curriculum vitae
+│   └── Het_Kikani_Resume.pdf   # Downloadable curriculum vitae
 ├── scripts/
 │   └── fetch-github-data.js    # Pre-build script fetching live GitHub repository stats
 ├── src/
