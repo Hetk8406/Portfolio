@@ -39,7 +39,9 @@ export default function Home() {
   const featuredProject = featuredRepos[0] || repos[0] || {
     name: "QuantCore",
     category: "Machine Learning Engineering",
-    description: "Predicting Indian stock market prices using machine learning algorithms.",
+    summary: "Full-stack financial analytics platform for NSE, BSE and global equity markets. OLS and LSTM models for forecasting, plus VADER-based news sentiment analysis, backtesting, RSI/MACD indicators, market heatmaps and prediction comparisons.",
+    dates: "11/2025 - 05/2026",
+    results: ["OLS + LSTM", "VADER sentiment", "Backtesting"],
     url: "https://github.com/Hetk8406/QuantCore",
     languages: { JavaScript: 79.7, Python: 17.1, CSS: 2.1 }
   };
@@ -47,32 +49,41 @@ export default function Home() {
   const projectImageLed = featuredRepos[1] || repos[1] || {
     name: "LegalPal",
     category: "Web Apps",
-    description: "Organization housing the complete full-stack infrastructure for the LAWYER.AI legal assistance platform.",
+    summary: "Full-stack AI legal assistance platform for citizens, students and legal professionals, built with React.js, Vite, Node.js, Express.js and MongoDB. Includes AI legal assistance, document analysis, IPC Finder, Virtual Courtroom and an AI Strategy Generator.",
+    dates: "11/2024 - 05/2025",
+    results: ["React + Node + MongoDB", "5 AI features"],
     url: "https://github.com/Hetk8406/LegalPal",
     languages: { JavaScript: 98.9, Python: 0.8 }
   };
 
   const projectTextLed = featuredRepos[2] || repos[2] || {
-    name: "Finora",
-    category: "Mobile Apps",
-    description: "Personal finance management and tracking application designed for mobile devices.",
-    url: "https://github.com/Hetk8406/Finora",
-    languages: { Dart: 58.2, "C++": 20.1, CMake: 15.5 }
+    name: "Customer Churn Predictor REST API",
+    category: "Machine Learning Engineering",
+    summary: "End-to-end ML pipeline on 1.06M e-commerce transaction records using Python, Pandas and NumPy. RFM analysis and XGBoost find churn patterns with a 90-day inactivity threshold, with SHAP explainability, a FastAPI REST API and a Streamlit dashboard.",
+    dates: "06/2026 - 07/2026",
+    results: ["1.06M records", "XGBoost + SHAP", "FastAPI + Streamlit"],
+    url: "https://github.com/Hetk8406/Customer-Churn-Predictor-REST-API",
+    languages: { "Jupyter Notebook": 98.7, Python: 1.3 }
   };
 
   const projectLanguageLed = featuredRepos[3] || repos[3] || {
     name: "Sign Language Detection",
     category: "Artificial Intelligence (AI)",
-    description: "Computer Vision & Deep Learning system classifying sign language gestures in real time using neural networks.",
+    summary: "Indian Sign Language recognition for 24 static alphabet gestures using 4,972 RGB images and MobileNetV2 transfer learning. Deployed as a Streamlit app with image preprocessing, real-time inference and top-5 predictions.",
+    dates: "09/2026",
+    results: ["99.73% test accuracy", "99.73% macro F1", "24 gestures"],
     url: "https://github.com/Hetk8406/AI-Project--Sign-Language",
     languages: { "Jupyter Notebook": 99.7, Python: 0.3 }
   };
 
-  // Education start date dynamically from education data
-  const eduPeriod = profileData?.linkedin?.education?.[0]?.period || '';
+  // Education details dynamically from education data
+  const primaryEdu = profileData?.linkedin?.education?.[0] || {};
+  const eduPeriod = primaryEdu.period || '';
   const studyStartDate = eduPeriod.includes('-')
     ? eduPeriod.split('-')[0].trim()
-    : (eduPeriod || 'Jul 2025');
+    : eduPeriod;
+  const studyDegree = primaryEdu.degree || '';
+  const languagesSpoken = personalInfo?.languages || [];
 
   // Category counts for Projects by Area tile
   const categoryOrder = [
@@ -200,11 +211,18 @@ export default function Home() {
                   marginBottom: '16px',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '6px'
+                  flexWrap: 'wrap',
+                  gap: '8px'
                 }}
               >
-                <MapPin size={13} />
-                Ahmedabad, India
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                  <MapPin size={13} />
+                  {personalInfo.location || "Ahmedabad, India"}
+                </span>
+                <span style={{ opacity: 0.45 }}>•</span>
+                <span style={{ color: 'var(--color-accent, #B8862F)' }}>
+                  {personalInfo.headline || "Aspiring AI/ML Engineer | Data Science"}
+                </span>
               </div>
 
               {/* Fraunces Headline: Calm single fade-in */}
@@ -234,7 +252,7 @@ export default function Home() {
                   maxWidth: '680px'
                 }}
               >
-                I&apos;m Het, a B.Tech student in Computer Science (Data Science) in Ahmedabad. I build machine learning and web projects, like{' '}
+                I&apos;m Het, a B.Tech student in Computer Science (Data Science) in Ahmedabad. I interned at Rubixe (AI &amp; Data Analytics, Apr - Dec 2026) and build machine learning projects end to end, from churn prediction on 1M+ transactions to a sign language recogniser with 99.73% test accuracy, plus full-stack tools like{' '}
                 <a
                   href="https://github.com/Hetk8406/QuantCore"
                   target="_blank"
@@ -243,7 +261,7 @@ export default function Home() {
                 >
                   QuantCore
                 </a>
-                , a stock forecasting tool for Indian and global markets, and{' '}
+                {' '}and{' '}
                 <a
                   href="https://github.com/Hetk8406/LegalPal"
                   target="_blank"
@@ -252,7 +270,7 @@ export default function Home() {
                 >
                   LegalPal
                 </a>
-                , an AI assistant for Indian law. I also write the Ananta duology, two sci-fi novels about memory, loops and entropy.
+                . I also write the Ananta duology, two sci-fi novels about memory, loops and entropy.
               </p>
             </div>
 
@@ -276,7 +294,9 @@ export default function Home() {
               }}
             >
               <span style={{ color: 'var(--color-accent, #B8862F)' }}>•</span>
-              <span>B.Tech CSE (Data Science), currently studying.</span>
+              <span>
+                {studyDegree}{languagesSpoken.length > 0 ? ` · Languages: ${languagesSpoken.join(', ')}` : ''}
+              </span>
             </div>
           </BentoCard>
 
@@ -328,7 +348,7 @@ export default function Home() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <MapPin size={13} color="var(--color-secondary, #5B7B9A)" />
                 <span className="font-sans" style={{ fontSize: '12px', fontWeight: '500' }}>
-                  {personalInfo.location || "Ahmedabad, Gujarat, India"}
+                  {personalInfo.location || "Ahmedabad, India"}
                 </span>
               </div>
               <span className="font-mono" style={{ fontSize: '10.5px', color: 'var(--color-accent, #B8862F)' }}>
@@ -425,7 +445,7 @@ export default function Home() {
                       color: 'var(--color-text, #EDEAE0)'
                     }}
                   >
-                    B.Tech CSE (Data Science), since {studyStartDate}
+                    {studyDegree} ({eduPeriod || `since ${studyStartDate}`})
                   </div>
                 </div>
               </div>
@@ -484,7 +504,7 @@ export default function Home() {
                       textTransform: 'uppercase'
                     }}
                   >
-                    {featuredProject.category || "Featured Repository"}
+                    {featuredProject.category || "Featured Repository"}{featuredProject.dates ? ` · ${featuredProject.dates}` : ''}
                   </span>
                   <ArrowUpRight size={16} color="var(--color-accent, #B8862F)" />
                 </div>
@@ -511,29 +531,46 @@ export default function Home() {
                     marginBottom: '16px'
                   }}
                 >
-                  {featuredProject.description}
+                  {featuredProject.summary || featuredProject.description}
                 </p>
               </div>
 
-              {/* Tech Chips */}
+              {/* Result Chips */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
-                {featuredProject.languages &&
-                  Object.keys(featuredProject.languages).slice(0, 3).map((lang) => (
-                    <span
-                      key={lang}
-                      className="font-mono"
-                      style={{
-                        fontSize: '10px',
-                        padding: '3px 8px',
-                        borderRadius: '4px',
-                        background: 'var(--color-raised, #242838)',
-                        color: 'var(--color-text, #EDEAE0)',
-                        border: '1px solid var(--border-subtle)'
-                      }}
-                    >
-                      {lang}
-                    </span>
-                  ))}
+                {featuredProject.results && featuredProject.results.length > 0
+                  ? featuredProject.results.map((res) => (
+                      <span
+                        key={res}
+                        className="font-sans"
+                        style={{
+                          fontSize: '10.5px',
+                          padding: '3px 8px',
+                          borderRadius: '4px',
+                          background: 'rgba(184, 134, 47, 0.1)',
+                          color: 'var(--color-accent, #B8862F)',
+                          border: '1px solid rgba(184, 134, 47, 0.28)'
+                        }}
+                      >
+                        {res}
+                      </span>
+                    ))
+                  : featuredProject.languages &&
+                    Object.keys(featuredProject.languages).slice(0, 3).map((lang) => (
+                      <span
+                        key={lang}
+                        className="font-mono"
+                        style={{
+                          fontSize: '10px',
+                          padding: '3px 8px',
+                          borderRadius: '4px',
+                          background: 'var(--color-raised, #242838)',
+                          color: 'var(--color-text, #EDEAE0)',
+                          border: '1px solid var(--border-subtle)'
+                        }}
+                      >
+                        {lang}
+                      </span>
+                    ))}
                 <span
                   className="font-sans"
                   style={{
@@ -584,9 +621,29 @@ export default function Home() {
                 </h3>
                 <ArrowUpRight size={14} color="var(--color-accent, #B8862F)" />
               </div>
-              <p className="font-sans" style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: '1.45', marginTop: '4px' }}>
-                {projectImageLed.description}
+              <p className="font-sans" style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: '1.45', marginTop: '4px', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                {projectImageLed.summary || projectImageLed.description}
               </p>
+              {projectImageLed.results && projectImageLed.results.length > 0 && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px', marginTop: '10px' }}>
+                  {projectImageLed.results.map((res) => (
+                    <span
+                      key={res}
+                      className="font-sans"
+                      style={{
+                        fontSize: '10px',
+                        padding: '2px 7px',
+                        borderRadius: '4px',
+                        background: 'rgba(184, 134, 47, 0.1)',
+                        color: 'var(--color-accent, #B8862F)',
+                        border: '1px solid rgba(184, 134, 47, 0.28)'
+                      }}
+                    >
+                      {res}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           </BentoCard>
 
@@ -629,28 +686,45 @@ export default function Home() {
               <h3 className="font-serif" style={{ fontSize: '20px', color: 'var(--color-text, #EDEAE0)', fontWeight: '400', marginBottom: '8px' }}>
                 {projectTextLed.name}
               </h3>
-              <p className="font-sans" style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: '1.55' }}>
-                {projectTextLed.description}
+              <p className="font-sans" style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: '1.55', display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                {projectTextLed.summary || projectTextLed.description}
               </p>
             </div>
 
             <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '16px' }}>
-              {projectTextLed.languages &&
-                Object.keys(projectTextLed.languages).slice(0, 3).map((lang) => (
-                  <span
-                    key={lang}
-                    className="font-mono"
-                    style={{
-                      fontSize: '10px',
-                      padding: '2px 7px',
-                      borderRadius: '4px',
-                      background: 'var(--color-raised, #242838)',
-                      color: 'var(--color-text, #EDEAE0)'
-                    }}
-                  >
-                    {lang}
-                  </span>
-                ))}
+              {projectTextLed.results && projectTextLed.results.length > 0
+                ? projectTextLed.results.map((res) => (
+                    <span
+                      key={res}
+                      className="font-sans"
+                      style={{
+                        fontSize: '10px',
+                        padding: '2px 7px',
+                        borderRadius: '4px',
+                        background: 'rgba(184, 134, 47, 0.1)',
+                        color: 'var(--color-accent, #B8862F)',
+                        border: '1px solid rgba(184, 134, 47, 0.28)'
+                      }}
+                    >
+                      {res}
+                    </span>
+                  ))
+                : projectTextLed.languages &&
+                  Object.keys(projectTextLed.languages).slice(0, 3).map((lang) => (
+                    <span
+                      key={lang}
+                      className="font-mono"
+                      style={{
+                        fontSize: '10px',
+                        padding: '2px 7px',
+                        borderRadius: '4px',
+                        background: 'var(--color-raised, #242838)',
+                        color: 'var(--color-text, #EDEAE0)'
+                      }}
+                    >
+                      {lang}
+                    </span>
+                  ))}
             </div>
           </BentoCard>
 
@@ -693,9 +767,29 @@ export default function Home() {
               <h3 className="font-serif" style={{ fontSize: '18px', color: 'var(--color-text, #EDEAE0)', fontWeight: '400', marginBottom: '8px' }}>
                 {projectLanguageLed.name}
               </h3>
-              <p className="font-sans" style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: '1.45', marginBottom: '14px' }}>
-                {projectLanguageLed.description}
+              <p className="font-sans" style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: '1.45', marginBottom: '14px', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                {projectLanguageLed.summary || projectLanguageLed.description}
               </p>
+              {projectLanguageLed.results && projectLanguageLed.results.length > 0 && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px', marginBottom: '12px' }}>
+                  {projectLanguageLed.results.map((res) => (
+                    <span
+                      key={res}
+                      className="font-sans"
+                      style={{
+                        fontSize: '10px',
+                        padding: '2px 7px',
+                        borderRadius: '4px',
+                        background: 'rgba(184, 134, 47, 0.1)',
+                        color: 'var(--color-accent, #B8862F)',
+                        border: '1px solid rgba(184, 134, 47, 0.28)'
+                      }}
+                    >
+                      {res}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Language Distribution Bar */}

@@ -7,6 +7,8 @@ import BentoCard from './bento/BentoCard';
 const AboutHero = ({ userData, isSummary }) => {
   const personalInfo = userData?.personalInfo || {};
   const socialLinks = personalInfo?.socialLinks || {};
+  const primaryEdu = userData?.linkedin?.education?.[0] || {};
+  const languagesSpoken = personalInfo?.languages || [];
 
   return (
     <section style={{ padding: '40px 0 30px 0', position: 'relative', background: 'var(--bg-dark-950)' }}>
@@ -23,8 +25,12 @@ const AboutHero = ({ userData, isSummary }) => {
           >
             <div>
               {/* Small-Caps Kicker */}
-              <span className="section-tag" style={{ marginBottom: '12px' }}>
-                Philosophy &amp; Profile
+              <span className="section-tag" style={{ marginBottom: '12px', display: 'inline-flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                <span>{personalInfo.location || 'Ahmedabad, India'}</span>
+                <span style={{ opacity: 0.45 }}>•</span>
+                <span style={{ color: 'var(--color-accent, #B8862F)' }}>
+                  {personalInfo.headline || 'Aspiring AI/ML Engineer | Data Science'}
+                </span>
               </span>
 
               {/* Main Heading */}
@@ -66,7 +72,7 @@ const AboutHero = ({ userData, isSummary }) => {
                     textTransform: 'uppercase'
                   }}
                 >
-                  Systems Architecture &amp; Data Science
+                  {personalInfo.headline || 'Aspiring AI/ML Engineer | Data Science'}
                 </span>
               </div>
 
@@ -82,7 +88,7 @@ const AboutHero = ({ userData, isSummary }) => {
                   marginBottom: '24px'
                 }}
               >
-                I&apos;m Het, a B.Tech student in Computer Science (Data Science) in Ahmedabad. I build machine learning and web projects, like{' '}
+                I&apos;m Het, a B.Tech student in Computer Science (Data Science) in Ahmedabad. I interned at Rubixe (AI &amp; Data Analytics, Apr - Dec 2026) and build machine learning projects end to end, from churn prediction on 1M+ transactions to a sign language recogniser with 99.73% test accuracy, plus full-stack tools like{' '}
                 <a
                   href="https://github.com/Hetk8406/QuantCore"
                   target="_blank"
@@ -91,7 +97,7 @@ const AboutHero = ({ userData, isSummary }) => {
                 >
                   QuantCore
                 </a>
-                , a stock forecasting tool for Indian and global markets, and{' '}
+                {' '}and{' '}
                 <a
                   href="https://github.com/Hetk8406/LegalPal"
                   target="_blank"
@@ -100,7 +106,7 @@ const AboutHero = ({ userData, isSummary }) => {
                 >
                   LegalPal
                 </a>
-                , an AI assistant for Indian law. I also write the Ananta duology, two sci-fi novels about memory, loops and entropy.
+                . I also write the Ananta duology, two sci-fi novels about memory, loops and entropy.
               </p>
 
               {/* Academic & Location Grounding (No fake employment/years claims) */}
@@ -135,7 +141,7 @@ const AboutHero = ({ userData, isSummary }) => {
                     Degree Program
                   </span>
                   <span style={{ fontSize: '12.5px', fontWeight: 500, color: 'var(--color-text, #EDEAE0)' }}>
-                    B.Tech CSE (Data Science)
+                    {primaryEdu.degree || 'B.Tech in Computer Science and Engineering (Data Science)'}
                   </span>
                 </div>
 
@@ -162,7 +168,7 @@ const AboutHero = ({ userData, isSummary }) => {
                     Institution
                   </span>
                   <span style={{ fontSize: '12.5px', fontWeight: 500, color: 'var(--color-text, #EDEAE0)' }}>
-                    GTU (Gujarat Technological University)
+                    {primaryEdu.institution || 'SAL College of Engineering / Gujarat Technological University'}
                   </span>
                 </div>
 
@@ -189,9 +195,38 @@ const AboutHero = ({ userData, isSummary }) => {
                     Location
                   </span>
                   <span style={{ fontSize: '12.5px', fontWeight: 500, color: 'var(--color-text, #EDEAE0)' }}>
-                    Ahmedabad, India
+                    {personalInfo.location || 'Ahmedabad, India'}
                   </span>
                 </div>
+
+                {languagesSpoken.length > 0 && (
+                  <div
+                    style={{
+                      padding: '12px 14px',
+                      background: 'var(--color-raised, #242838)',
+                      borderRadius: '8px',
+                      border: '1px solid var(--border-subtle)'
+                    }}
+                  >
+                    <span
+                      className="font-sans"
+                      style={{
+                        fontSize: '10px',
+                        color: 'var(--color-secondary, #5B7B9A)',
+                        letterSpacing: '0.08em',
+                        fontVariantCaps: 'all-small-caps',
+                        textTransform: 'uppercase',
+                        display: 'block',
+                        marginBottom: '4px'
+                      }}
+                    >
+                      Languages
+                    </span>
+                    <span style={{ fontSize: '12.5px', fontWeight: 500, color: 'var(--color-text, #EDEAE0)' }}>
+                      {languagesSpoken.join(', ')}
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
 

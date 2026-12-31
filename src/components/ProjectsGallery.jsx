@@ -471,6 +471,19 @@ const ProjectsGallery = ({ userData }) => {
                   }}
                 >
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    {project.dates && (
+                      <span
+                        className="font-sans"
+                        style={{
+                          fontSize: '11px',
+                          color: 'var(--color-secondary, #5B7B9A)',
+                          letterSpacing: '0.06em',
+                          fontWeight: 500
+                        }}
+                      >
+                        {project.dates}
+                      </span>
+                    )}
                     <h3
                       className="font-serif"
                       style={{
@@ -508,6 +521,29 @@ const ProjectsGallery = ({ userData }) => {
                   </div>
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginTop: 'auto' }}>
+                    {/* Result chips (if present) */}
+                    {project.results && project.results.length > 0 && (
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                        {project.results.map((res, rIdx) => (
+                          <span
+                            key={rIdx}
+                            className="font-sans"
+                            style={{
+                              fontSize: '10.5px',
+                              padding: '3px 8px',
+                              borderRadius: '4px',
+                              background: 'rgba(184, 134, 47, 0.1)',
+                              border: '1px solid rgba(184, 134, 47, 0.28)',
+                              color: 'var(--color-accent, #B8862F)',
+                              lineHeight: 1.3
+                            }}
+                          >
+                            {res}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
                     {/* Tech chips (first 3, then muted +N) */}
                     {(() => {
                       const tags = (project.mock?.tags && project.mock.tags.length > 0)
@@ -776,7 +812,7 @@ const ProjectDetailModal = ({ project, onClose }) => {
                 fontVariantCaps: 'all-small-caps'
               }}
             >
-              {project.category}
+              {project.category}{project.dates ? ` · ${project.dates}` : ''}
             </span>
             <h2
               className="font-serif"
@@ -931,7 +967,7 @@ const ProjectDetailModal = ({ project, onClose }) => {
                 </div>
               )}
 
-              {project.result && (
+              {(project.result || (project.results && project.results.length > 0)) && (
                 <div style={{ borderLeft: '2px solid var(--color-accent, #B8862F)', paddingLeft: '16px' }}>
                   <h4
                     className="font-sans"
@@ -947,9 +983,32 @@ const ProjectDetailModal = ({ project, onClose }) => {
                   >
                     Result
                   </h4>
-                  <p className="font-sans" style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: '1.6', margin: 0 }}>
-                    {project.result}
-                  </p>
+                  {project.result && (
+                    <p className="font-sans" style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: '1.6', margin: project.results?.length ? '0 0 8px 0' : 0 }}>
+                      {project.result}
+                    </p>
+                  )}
+                  {project.results && project.results.length > 0 && (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                      {project.results.map((res, rIdx) => (
+                        <span
+                          key={rIdx}
+                          className="font-sans"
+                          style={{
+                            fontSize: '11.5px',
+                            padding: '4px 10px',
+                            borderRadius: '4px',
+                            background: 'rgba(184, 134, 47, 0.1)',
+                            border: '1px solid rgba(184, 134, 47, 0.3)',
+                            color: 'var(--color-accent, #B8862F)',
+                            lineHeight: 1.3
+                          }}
+                        >
+                          {res}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
 

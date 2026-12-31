@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Award, ExternalLink, X, ArrowUpRight, GraduationCap, CheckCircle2 } from 'lucide-react';
+import { Award, ExternalLink, X, ArrowUpRight, GraduationCap, CheckCircle2, Briefcase } from 'lucide-react';
 import BentoGrid from './bento/BentoGrid';
 import BentoCard from './bento/BentoCard';
 import HowIBuild from './HowIBuild';
 
 const AboutSection = ({ userData, limit }) => {
+  const experience = userData?.linkedin?.experience || [];
   const education = userData?.linkedin?.education || [];
   const rawCertifications = userData?.linkedin?.certifications || [];
   const certifications = [...rawCertifications].sort((a, b) => (parseInt(b.date) || 0) - (parseInt(a.date) || 0));
@@ -18,6 +19,103 @@ const AboutSection = ({ userData, limit }) => {
     <section id="about" style={{ padding: '0 0 80px 0', background: 'var(--bg-dark-950)' }}>
       <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 16px' }}>
         <BentoGrid>
+          {/* Tile 0: Experience (Wide Tile: 12 cols) */}
+          {experience.length > 0 && (
+            <BentoCard
+              span={{
+                cols: { desktop: 12, tablet: 6, mobile: 1 },
+                rows: { desktop: 1, tablet: 1, mobile: 1 }
+              }}
+              padding="lg"
+              className="flex flex-col justify-between"
+            >
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+                  <Briefcase size={15} style={{ color: 'var(--color-accent, #B8862F)' }} />
+                  <span
+                    className="font-sans"
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      color: 'var(--color-accent, #B8862F)',
+                      letterSpacing: '0.08em',
+                      fontVariantCaps: 'all-small-caps',
+                      textTransform: 'uppercase'
+                    }}
+                  >
+                    Experience
+                  </span>
+                </div>
+
+                <h2
+                  className="font-heading"
+                  style={{
+                    fontSize: '22px',
+                    fontWeight: 600,
+                    color: 'var(--color-text, #EDEAE0)',
+                    marginBottom: '16px'
+                  }}
+                >
+                  Professional Experience
+                </h2>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                  {experience.map((exp, idx) => (
+                    <div
+                      key={idx}
+                      style={{
+                        padding: '18px 20px',
+                        background: 'var(--color-raised, #242838)',
+                        borderRadius: '12px',
+                        border: '1px solid var(--border-subtle)'
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '6px' }}>
+                        <span
+                          className="font-sans"
+                          style={{
+                            fontSize: '11px',
+                            color: 'var(--color-secondary, #5B7B9A)',
+                            letterSpacing: '0.08em',
+                            fontVariantCaps: 'all-small-caps',
+                            textTransform: 'uppercase',
+                            fontWeight: 600
+                          }}
+                        >
+                          {exp.period}{exp.location ? ` · ${exp.location}` : ''}
+                        </span>
+                      </div>
+
+                      <h3 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--color-text, #EDEAE0)', marginBottom: '2px' }}>
+                        {exp.role}
+                      </h3>
+                      <p style={{ fontSize: '13.5px', color: 'var(--color-accent, #B8862F)', margin: '0 0 12px 0' }}>
+                        {exp.company}
+                      </p>
+
+                      {exp.highlights && exp.highlights.length > 0 && (
+                        <ul style={{ margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                          {exp.highlights.map((bullet, bIdx) => (
+                            <li
+                              key={bIdx}
+                              style={{
+                                fontSize: '13px',
+                                lineHeight: '1.55',
+                                color: 'var(--color-text-muted, rgba(237, 234, 224, 0.72))'
+                              }}
+                            >
+                              {bullet}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </BentoCard>
+          )}
+
           {/* Tile 1: Education (Wide Tile: 12 cols, two side-by-side entries) */}
           <BentoCard
             span={{
@@ -103,24 +201,12 @@ const AboutSection = ({ userData, limit }) => {
                         {edu.degree}
                       </h3>
                       <p style={{ fontSize: '13px', color: 'var(--color-text-muted, rgba(237, 234, 224, 0.7))', margin: 0 }}>
-                        {edu.institution}
+                        {edu.institution}{edu.location ? ` · ${edu.location}` : ''}
                       </p>
                     </div>
                   </div>
                 ))}
               </div>
-            </div>
-
-            <div
-              style={{
-                marginTop: '16px',
-                paddingTop: '12px',
-                borderTop: '1px solid var(--border-subtle)',
-                fontSize: '11px',
-                color: 'var(--color-text-muted)'
-              }}
-            >
-              Curriculum focus: Statistical modeling, database systems, and predictive algorithms.
             </div>
           </BentoCard>
 
