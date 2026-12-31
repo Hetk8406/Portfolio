@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { projectMocksMap } from '../../data/projectMocks';
 
 /**
@@ -129,15 +130,16 @@ export default function ProjectScreenshot({
   }
 
   return (
-    <img
+    <Image
       key={sources[srcIndex]}
       src={sources[srcIndex]}
       alt={alt || fallbackTitle || 'Project Preview'}
+      fill
+      unoptimized
+      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 720px"
       onError={handleImageError}
       className={className}
       style={{
-        width: '100%',
-        height: '100%',
         objectFit: 'cover',
         display: 'block',
         borderRadius: '8px',

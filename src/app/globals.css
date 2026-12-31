@@ -1,3 +1,358 @@
-/* Clean Tailwind v4 entry - All design tokens consolidated in src/index.css */
 @import "tailwindcss";
 
+@theme inline {
+  /* Editorial + Cinematic + Minimal Engineering Palette */
+  --color-canvas: #0C0D10;
+  --color-surface: #13151B;
+  --color-elevated: #1A1D26;
+  --color-ink: #EDEAE0;
+  --color-ink-secondary: rgba(237, 234, 224, 0.72);
+  --color-ink-muted: rgba(237, 234, 224, 0.52);
+  --color-brass: #C4933E;
+  --color-steel: #5B7B9A;
+
+  /* Typography */
+  --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-serif: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-sans: var(--font-instrument-sans), "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  /* Canonical Stage 1 Design System Tokens */
+  --bg-canvas: #0C0D10;
+  --bg-surface: #13151B;
+  --bg-elevated: #1A1D26;
+  --color-brass: #C4933E;
+
+  /* Backward-compatible semantic aliases (for existing routes until Stage 2-5 redesign) */
+  --color-base: var(--bg-canvas);
+  --color-panel: var(--bg-surface);
+  --color-raised: var(--bg-elevated);
+  --color-text: #EDEAE0;
+  --color-accent: #C4933E;
+  --color-secondary: #5B7B9A;
+  --color-text-muted: rgba(237, 234, 224, 0.55);
+
+  --bg-dark-950: var(--bg-canvas);
+  --bg-dark-900: var(--bg-surface);
+  --bg-dark-800: var(--bg-elevated);
+
+  --text-primary: #EDEAE0;
+  --text-secondary: rgba(237, 234, 224, 0.72);
+  --text-muted: rgba(237, 234, 224, 0.55);
+
+  /* Border Alphas */
+  --border-subtle: rgba(237, 234, 224, 0.08);
+  --border-strong: rgba(237, 234, 224, 0.16);
+  --border-hover: #C4933E;
+
+  /* Radii Scale (restrained) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-bento: 16px;
+  --radius-full: 9999px;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+}
+
+.font-serif,
+.font-author {
+  font-family: var(--font-fraunces), "Fraunces", Georgia, serif;
+}
+
+.font-sans,
+.font-technical {
+  font-family: var(--font-instrument-sans), "Instrument Sans", system-ui, -apple-system, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-padding-top: 96px;
+    overflow-x: hidden;
+    background-color: var(--bg-canvas);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-instrument-sans), "Instrument Sans", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.65;
+    position: relative;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading {
+    font-family: var(--font-fraunces), "Fraunces", Georgia, serif;
+    color: var(--text-primary);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+
+  code,
+  .font-mono {
+    font-family: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 2px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(237, 234, 224, 0.14);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(196, 147, 62, 0.45);
+}
+
+/* Layout Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Editorial Surface Card */
+.surface-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.surface-card:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+}
+
+/* Form Controls */
+.minimal-input {
+  background: rgba(237, 234, 224, 0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  color: var(--text-primary);
+  font-family: var(--font-instrument-sans), "Instrument Sans", system-ui, sans-serif;
+  font-size: 14px;
+  transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+.minimal-input:focus {
+  background: rgba(237, 234, 224, 0.04);
+  border-color: var(--border-hover);
+}
+
+.minimal-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Small-caps Section Labels */
+.section-tag {
+  font-family: var(--font-instrument-sans), "Instrument Sans", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-brass);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-variant-caps: all-small-caps;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.label-caps {
+  font-family: var(--font-instrument-sans), "Instrument Sans", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-caps: all-small-caps;
+}
+
+/* Selection Highlight */
+::selection {
+  background: rgba(196, 147, 62, 0.28);
+  color: var(--text-primary);
+}
+
+/* Lenis Smooth Scroll Configuration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Global Link Micro-Interactions */
+.nav-link {
+  position: relative;
+  transition: color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-brass);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover {
+  color: var(--text-primary) !important;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.editorial-link {
+  position: relative;
+  text-decoration: none;
+  color: var(--text-secondary);
+  transition: color 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-brass);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.editorial-link:hover {
+  color: var(--text-primary);
+}
+
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Bento Grid Architecture (maintained cleanly until Stage 2 redesign) */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px;
+}
+
+.bento-card {
+  grid-column: var(--bento-col-desktop, span 4);
+  grid-row: var(--bento-row-desktop, span 1);
+}
+
+.bento-card.bento-hover-subtle:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-elevated);
+}
+
+.bento-card.bento-hover-border:hover {
+  border-color: var(--color-brass);
+}
+
+.bento-card.bento-hover-lift:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+@media (max-width: 1024px) {
+  .bento-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .bento-card {
+    grid-column: var(--bento-col-tablet, span 6);
+    grid-row: var(--bento-row-tablet, span 1);
+  }
+}
+
+@media (max-width: 640px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .bento-card {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+}

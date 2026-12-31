@@ -2,30 +2,48 @@
   "userProfileData": {
     "personalInfo": {
       "name": "Het Kikani",
-      "headline": "Pursuing B.E in CSE (Data Science) | Full Stack Web Developer | Aspiring Data Scientist | Exploring AI & ML",
-      "location": "Ahmedabad, Gujarat, India",
-      "profilePicture": "/images/profile.png",
+      "headline": "Aspiring AI/ML Engineer | Data Science",
+      "location": "Ahmedabad, India",
+      "profilePicture": "/images/profile.webp",
       "socialLinks": {
         "instagram": "https://www.instagram.com/hetkikani_804",
         "twitter": "https://x.com/HetKikani_804",
         "linkedin": "https://www.linkedin.com/in/het-kikani-67817236b/",
         "github": "https://github.com/Hetk8406"
-      }
+      },
+      "languages": [
+        "English",
+        "Hindi",
+        "Gujarati"
+      ]
     },
     "linkedin": {
-      "about": "Pursuing B.E in CSE (Data Science) | Full Stack Web Developer | Aspiring Data Scientist | Exploring AI & ML",
-      "experience": [],
+      "about": "Aspiring AI/ML Engineer | Data Science",
+      "experience": [
+        {
+          "role": "AI & Data Analytics Intern",
+          "company": "Rubixe - AI Solutions Company",
+          "period": "04/2026 - 12/2026",
+          "location": "Ahmedabad",
+          "highlights": [
+            "Worked on AI and Proof of Concept (POC) projects, project-based assignments, and client-oriented tasks.",
+            "Applied analytical and AI concepts to real-world business problems, focusing on data analysis and identifying meaningful insights.",
+            "Collaborated with project teams to contribute to structured problem-solving and project deliverables."
+          ]
+        }
+      ],
       "education": [
         {
-          "institution": "Gujarat Technological University (GTU)",
-          "degree": "B.E in Computer Science and Engineering (Data Science)",
-          "period": "Jul 2025 - Present"
+          "institution": "SAL College of Engineering / Gujarat Technological University",
+          "degree": "B.Tech in Computer Science and Engineering (Data Science)",
+          "period": "07/2025 - Present",
+          "location": "Ahmedabad"
         },
         {
-          "institution": "LJ University",
+          "institution": "L.J Polytechnic",
           "degree": "Diploma in Computer Engineering",
-          "period": "Aug 2022 - May 2025",
-          "grade": "First Class with Distinction"
+          "period": "08/2022 - 05/2025",
+          "location": "Ahmedabad"
         }
       ],
       "certifications": [
@@ -33,72 +51,72 @@
           "name": "Version Control",
           "issuer": "Coursera",
           "date": "2025",
-          "link": "/images/certificates/Coursera Version Control.jpg",
-          "image": "Coursera Version Control.jpg",
+          "link": "/images/certificates/Coursera Version Control.webp",
+          "image": "Coursera Version Control.webp",
           "description": "Mastery of Git, branching methodologies, repository workflows, and collaborative codebase version management."
         },
         {
           "name": "Google Certificate",
           "issuer": "Google",
           "date": "2025",
-          "link": "/images/certificates/Google Certificate.jpg",
-          "image": "Google Certificate.jpg",
+          "link": "/images/certificates/Google Certificate.webp",
+          "image": "Google Certificate.webp",
           "description": "Foundational professional skills certified by Google covering core computing concepts and modern digital productivity."
         },
         {
           "name": "Generative AI",
           "issuer": "Simplilearn",
           "date": "2025",
-          "link": "/images/certificates/Simplilearn -GenAI.jpg",
-          "image": "Simplilearn -GenAI.jpg",
+          "link": "/images/certificates/Simplilearn -GenAI.webp",
+          "image": "Simplilearn -GenAI.webp",
           "description": "In-depth studies in neural networks, GANs, transformer models, and deployment of generative systems in cloud platforms."
         },
         {
           "name": "Python for Everyone",
           "issuer": "Coursera / University of Michigan",
           "date": "2024",
-          "link": "/images/certificates/Coursera -Pyton for Everyone.jpg",
-          "image": "Coursera -Pyton for Everyone.jpg",
+          "link": "/images/certificates/Coursera -Pyton for Everyone.webp",
+          "image": "Coursera -Pyton for Everyone.webp",
           "description": "Comprehensive studies in python covering data access, network programming, databases, and structured data structures."
         },
         {
           "name": "Generative AI",
           "issuer": "Coursera",
           "date": "2024",
-          "link": "/images/certificates/Coursera_Certificate_Generative AI.jpg",
-          "image": "Coursera_Certificate_Generative AI.jpg",
+          "link": "/images/certificates/Coursera_Certificate_Generative AI.webp",
+          "image": "Coursera_Certificate_Generative AI.webp",
           "description": "Exploration of generative model architectures, prompt engineering, LLMs, and ethical implementation of AI technologies."
         },
         {
           "name": "Developing Interpersonal Skills",
           "issuer": "Coursera",
           "date": "2023",
-          "link": "/images/certificates/Coursera -Developing Interpersonal Skills.jpg",
-          "image": "Coursera -Developing Interpersonal Skills.jpg",
+          "link": "/images/certificates/Coursera -Developing Interpersonal Skills.webp",
+          "image": "Coursera -Developing Interpersonal Skills.webp",
           "description": "Training focused on effective communication, active listening, conflict resolution, and collaborative team dynamics."
         },
         {
           "name": "Introduction to Python",
           "issuer": "Coursera",
           "date": "2023",
-          "link": "/images/certificates/Coursera -Intoduction to Python.jpg",
-          "image": "Coursera -Intoduction to Python.jpg",
+          "link": "/images/certificates/Coursera -Intoduction to Python.webp",
+          "image": "Coursera -Intoduction to Python.webp",
           "description": "Core concepts of Python programming including variables, loops, control structures, and basic data structures."
         },
         {
           "name": "Programming with Scratch",
           "issuer": "Coursera",
           "date": "2023",
-          "link": "/images/certificates/Coursera -Programming with Scratch.jpg",
-          "image": "Coursera -Programming with Scratch.jpg",
+          "link": "/images/certificates/Coursera -Programming with Scratch.webp",
+          "image": "Coursera -Programming with Scratch.webp",
           "description": "Foundational programming logic, computational thinking, and block-based visual application development."
         },
         {
           "name": "Python Fundamentals for Beginners",
           "issuer": "Great Learning",
           "date": "2023",
-          "link": "/images/certificates/Python fundamentals for beginner -Great learning.jpg",
-          "image": "Python fundamentals for beginner -Great learning.jpg",
+          "link": "/images/certificates/Python fundamentals for beginner -Great learning.webp",
+          "image": "Python fundamentals for beginner -Great learning.webp",
           "description": "Acquisition of basic programming logic, object-oriented concepts, and algorithmic thinking utilizing Python."
         }
       ]
@@ -110,7 +128,7 @@
           "name": "QuantCore",
           "role": "Creator",
           "category": "Machine Learning Engineering",
-          "description": "Predicting Indian stock market prices using machine learning algortihms.",
+          "description": "Full-stack financial analytics platform for NSE, BSE and global equity markets. OLS and LSTM models for forecasting, plus VADER-based news sentiment analysis, backtesting, RSI/MACD indicators, market heatmaps and prediction comparisons.",
           "url": "https://github.com/Hetk8406/QuantCore",
           "languages": {
             "JavaScript": 79.7,
@@ -121,8 +139,7 @@
           },
           "featured": true,
           "order": 1,
-          "_comment_summary": "DRAFT: Generated from repo README. Review and edit as needed.",
-          "summary": "An open financial analytics and stock forecasting terminal for Indian (NSE/BSE) and global equity markets. Pairs statistical price regressions and recurrent LSTM neural networks with trailing backtests and news sentiment analysis.",
+          "summary": "Full-stack financial analytics platform for NSE, BSE and global equity markets. OLS and LSTM models for forecasting, plus VADER-based news sentiment analysis, backtesting, RSI/MACD indicators, market heatmaps and prediction comparisons.",
           "filterCategory": "Machine Learning Engineering",
           "pushed_at": "2026-11-29T04:21:06Z",
           "stargazers_count": 1,
@@ -132,13 +149,19 @@
             "CSS": 5370,
             "HTML": 2171,
             "Batchfile": 631
-          }
+          },
+          "dates": "11/2025 - 05/2026",
+          "results": [
+            "OLS + LSTM",
+            "VADER sentiment",
+            "Backtesting"
+          ]
         },
         {
           "name": "LegalPal",
           "role": "Core Contributor",
           "category": "Web Apps",
-          "description": "Organization housing the complete full-stack infrastructure for the LAWYER.AI legal assistance platform.",
+          "description": "Full-stack AI legal assistance platform for citizens, students and legal professionals, built with React.js, Vite, Node.js, Express.js and MongoDB. Includes AI legal assistance, document analysis, IPC Finder, Virtual Courtroom and an AI Strategy Generator.",
           "url": "https://github.com/Hetk8406/LegalPal",
           "languages": {
             "JavaScript": 98.9,
@@ -148,8 +171,7 @@
           },
           "featured": true,
           "order": 2,
-          "_comment_summary": "DRAFT: Generated from repo README. Review and edit as needed.",
-          "summary": "An AI-powered legal assistant platform designed to simplify Indian law, contract review, and legal research. Features an intelligent consultation chat, automated document analyzer, virtual courtroom simulator, and IPC law explorer.",
+          "summary": "Full-stack AI legal assistance platform for citizens, students and legal professionals, built with React.js, Vite, Node.js, Express.js and MongoDB. Includes AI legal assistance, document analysis, IPC Finder, Virtual Courtroom and an AI Strategy Generator.",
           "filterCategory": "Web Apps",
           "pushed_at": "2026-09-11T16:44:59Z",
           "stargazers_count": 1,
@@ -158,7 +180,12 @@
             "Python": 8227,
             "HTML": 2048,
             "CSS": 1333
-          }
+          },
+          "dates": "11/2024 - 05/2025",
+          "results": [
+            "React + Node + MongoDB",
+            "5 AI features"
+          ]
         },
         {
           "name": "Finora",
@@ -176,8 +203,8 @@
             "Kotlin": 0.1,
             "Objective-C": 0
           },
-          "featured": true,
-          "order": 3,
+          "featured": false,
+          "order": 99,
           "_comment_summary": "DRAFT: Generated from repo README. Review and edit as needed.",
           "summary": "An offline-first Flutter mobile application designed for accounting, project estimation, and fee calculations. Provides local data management and export capabilities paired with cloud synchronization for multi-device access.",
           "filterCategory": "Mobile Apps",
@@ -296,23 +323,28 @@
           "name": "Customer Churn Predictor REST API",
           "role": "Creator",
           "category": "Machine Learning Engineering",
-          "description": "End-to-end machine learning pipeline predicting customer churn with containerized REST API deployments.",
+          "description": "End-to-end ML pipeline on 1.06M e-commerce transaction records using Python, Pandas and NumPy. RFM analysis and XGBoost find churn patterns with a 90-day inactivity threshold, with SHAP explainability, a FastAPI REST API and a Streamlit dashboard.",
           "url": "https://github.com/Hetk8406/Customer-Churn-Predictor-REST-API",
           "languages": {
             "Jupyter Notebook": 98.7,
             "Python": 1.3
           },
-          "featured": false,
-          "order": 99,
-          "_comment_summary": "DRAFT: Generated from repo README. Review and edit as needed.",
-          "summary": "An end-to-end machine learning pipeline predicting customer churn for an e-commerce retailer using RFM behavioral feature engineering. Serves trained XGBoost classification models via a containerized FastAPI REST service packaged with Docker.",
+          "featured": true,
+          "order": 3,
+          "summary": "End-to-end ML pipeline on 1.06M e-commerce transaction records using Python, Pandas and NumPy. RFM analysis and XGBoost find churn patterns with a 90-day inactivity threshold, with SHAP explainability, a FastAPI REST API and a Streamlit dashboard.",
           "filterCategory": "Machine Learning Engineering",
           "pushed_at": "2026-09-12T04:58:27Z",
           "stargazers_count": 0,
           "languageBytes": {
             "Jupyter Notebook": 1824390,
             "Python": 23640
-          }
+          },
+          "dates": "06/2026 - 07/2026",
+          "results": [
+            "1.06M records",
+            "XGBoost + SHAP",
+            "FastAPI + Streamlit"
+          ]
         },
         {
           "name": "Liver Patient Prediction",
@@ -340,17 +372,16 @@
           "name": "House Price Prediction",
           "role": "Creator",
           "category": "Machine Learning Engineering",
-          "description": "Advanced regression modeling pipeline predicting residential home sale prices using Ames housing features.",
+          "description": "Regression pipeline on the Ames Housing dataset with data cleaning, EDA and feature engineering. Seven regression models were benchmarked, XGBoost reached R² 0.9007, and SHAP and a Streamlit dashboard explain and serve the predictions.",
           "url": "https://github.com/Hetk8406/House-Price-Prediction",
           "languages": {
             "Jupyter Notebook": 96.9,
             "Python": 1.7,
             "HTML": 1.5
           },
-          "featured": false,
-          "order": 99,
-          "_comment_summary": "DRAFT: Generated from repo README. Review and edit as needed.",
-          "summary": "A machine learning capstone project for residential property valuation based on the Ames, Iowa housing dataset. Implements regularized regression pipelines, feature importance analysis with SHAP, and an interactive Streamlit web application.",
+          "featured": true,
+          "order": 5,
+          "summary": "Regression pipeline on the Ames Housing dataset with data cleaning, EDA and feature engineering. Seven regression models were benchmarked, XGBoost reached R² 0.9007, and SHAP and a Streamlit dashboard explain and serve the predictions.",
           "filterCategory": "Machine Learning Engineering",
           "pushed_at": "2026-09-12T04:50:42Z",
           "stargazers_count": 0,
@@ -358,13 +389,19 @@
             "Jupyter Notebook": 2748543,
             "Python": 46878,
             "HTML": 41227
-          }
+          },
+          "dates": "08/2026",
+          "results": [
+            "R² 0.9007 (XGBoost)",
+            "7 models",
+            "SHAP"
+          ]
         },
         {
           "name": "Sign Language Detection",
           "role": "Creator",
           "category": "Artificial Intelligence (AI)",
-          "description": "Computer Vision & Deep Learning system classifying sign language gestures in real time using neural networks.",
+          "description": "Indian Sign Language recognition for 24 static alphabet gestures using 4,972 RGB images and MobileNetV2 transfer learning. Deployed as a Streamlit app with image preprocessing, real-time inference and top-5 predictions.",
           "url": "https://github.com/Hetk8406/AI-Project--Sign-Language",
           "languages": {
             "Jupyter Notebook": 99.7,
@@ -372,15 +409,20 @@
           },
           "featured": true,
           "order": 4,
-          "_comment_summary": "DRAFT: Generated from repo README. Review and edit as needed.",
-          "summary": "A deep learning computer vision system for Indian Sign Language recognition that classifies 24 alphabetic static hand gestures. Uses MobileNetV2 transfer learning paired with an interactive Streamlit dashboard for real-time gesture prediction.",
+          "summary": "Indian Sign Language recognition for 24 static alphabet gestures using 4,972 RGB images and MobileNetV2 transfer learning. Deployed as a Streamlit app with image preprocessing, real-time inference and top-5 predictions.",
           "filterCategory": "AI",
           "pushed_at": "2026-08-26T16:40:48Z",
           "stargazers_count": 0,
           "languageBytes": {
             "Jupyter Notebook": 6353575,
             "Python": 18879
-          }
+          },
+          "dates": "09/2026",
+          "results": [
+            "99.73% test accuracy",
+            "99.73% macro F1",
+            "24 gestures"
+          ]
         },
         {
           "name": "Flight Price Prediction",
