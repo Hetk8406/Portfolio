@@ -134,10 +134,10 @@ export default function HeroEditorial() {
               className="mt-9 flex flex-wrap items-center gap-4"
             >
               <Link
-                href="/projects"
+                href="/about"
                 className="group inline-flex items-center gap-2.5 rounded-[4px] bg-[#EDEAE0] px-6 py-3 font-sans text-[13px] font-medium tracking-[0.02em] text-[#0C0D10] no-underline transition-colors duration-200 hover:bg-[#C4933E] hover:text-[#0C0D10] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C4933E]"
               >
-                <span>Explore Projects</span>
+                <span>Explore more</span>
                 <ArrowRight
                   size={15}
                   aria-hidden="true"

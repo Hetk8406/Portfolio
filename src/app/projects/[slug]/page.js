@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import Navigation from '../../../components/Navigation';
 import ProjectScreenshot from '../../../components/bento/ProjectScreenshot';
+import HorizontalGallery from '../../../components/projects/HorizontalGallery';
 import {
   caseStudies,
   getCaseStudyBySlug,
@@ -137,7 +138,7 @@ export default async function ProjectCaseStudyPage({ params }) {
           {/* E. Verified Results Strip */}
           {project.results && project.results.length > 0 && (
             <section
-              aria-label="Verified results and highlights"
+              aria-label={project.resultsLabel || 'Verified results and highlights'}
               className="grid grid-cols-1 gap-6 border-b border-[rgba(237,234,224,0.12)] py-10 sm:grid-cols-3"
             >
               {project.results.map((item) => (
@@ -238,50 +239,12 @@ export default async function ProjectCaseStudyPage({ params }) {
             </section>
           )}
 
-          {/* Additional Genuine Screenshots */}
-          {project.galleryPaths && project.galleryPaths.length > 0 && (
-            <section
-              aria-labelledby="gallery-heading"
-              className="border-b border-[rgba(237,234,224,0.10)] py-12"
-            >
-              <div className="mb-6">
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#C4933E]">
-                  04
-                </span>
-                <h2
-                  id="gallery-heading"
-                  className="mt-1 font-serif text-[24px] font-normal text-[#EDEAE0]"
-                >
-                  Additional Views
-                </h2>
-              </div>
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                {project.galleryPaths.map((shotPath, idx) => (
-                  <a
-                    key={shotPath}
-                    href={project.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="block overflow-hidden rounded-[6px] border border-[rgba(237,234,224,0.10)] bg-[#13151B] transition-colors hover:border-[rgba(196,147,62,0.40)]"
-                  >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden">
-                      <ProjectScreenshot
-                        repoUrl={project.url}
-                        imagePath={shotPath}
-                        alt={`${project.title} screenshot ${idx + 2}`}
-                        fallbackTitle={project.title}
-                        style={{
-                          borderRadius: 0,
-                          objectFit: 'cover',
-                          objectPosition: 'center',
-                        }}
-                      />
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </section>
-          )}
+          {/* Additional Genuine Screenshots — Horizontal Gallery */}
+          <HorizontalGallery
+            title={project.title}
+            repoUrl={project.url}
+            images={project.galleryPaths}
+          />
 
           {/* F. Technologies */}
           {project.stack && project.stack.length > 0 && (

@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { ArrowRight, ArrowUpRight, Search, X } from 'lucide-react';
+import { ArrowRight, Search, X } from 'lucide-react';
 import { primaryProjects, archiveProjects } from '../../data/projectsData';
 import ProjectScreenshot from '../bento/ProjectScreenshot';
 
@@ -64,7 +64,7 @@ export default function ProjectArchiveClient() {
         {/* Editorial Page Header */}
         <header className="border-b border-[rgba(237,234,224,0.12)] pb-12">
           <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#C4933E]">
-            Project Index · {primaryProjects.length} Case Studies · {additionalArchiveRepos.length} Experiments
+            Project Index · {primaryProjects.length} Featured · {additionalArchiveRepos.length} Experiments · {primaryProjects.length + additionalArchiveRepos.length} Case Studies
           </span>
           <h1 className="mt-3 font-serif text-[clamp(38px,6vw,68px)] font-light leading-[1.02] tracking-[-0.03em] text-[#EDEAE0]">
             The Work Archive
@@ -278,42 +278,53 @@ export default function ProjectArchiveClient() {
               </button>
             </div>
           ) : (
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
               {filteredArchiveRepos.map((repo) => (
                 <article
                   key={repo.name}
                   className="group flex flex-col justify-between overflow-hidden rounded-[6px] border border-[rgba(237,234,224,0.10)] bg-[#13151B] transition-colors duration-200 hover:border-[rgba(196,147,62,0.40)]"
                 >
                   <div>
-                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[rgba(237,234,224,0.08)] bg-[#0C0D10]">
-                      <ProjectScreenshot
-                        repoUrl={repo.url}
-                        imagePath={repo.image}
-                        alt={`${repo.name} screenshot`}
-                        fallbackTitle={repo.name}
-                        style={{
-                          borderRadius: 0,
-                          objectFit: repo.fit || 'cover',
-                          objectPosition: repo.position || 'center',
-                        }}
-                        className="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                      />
-                    </div>
+                    <Link
+                      href={`/projects/${repo.slug}`}
+                      aria-label={`Open ${repo.name} case study`}
+                      className="block overflow-hidden border-b border-[rgba(237,234,224,0.08)] bg-[#0C0D10]"
+                    >
+                      <div className="relative aspect-[16/10] w-full overflow-hidden">
+                        <ProjectScreenshot
+                          repoUrl={repo.url}
+                          imagePath={repo.image}
+                          alt={`${repo.name} screenshot`}
+                          fallbackTitle={repo.name}
+                          style={{
+                            borderRadius: 0,
+                            objectFit: repo.fit || 'cover',
+                            objectPosition: repo.position || 'center',
+                          }}
+                          className="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        />
+                      </div>
+                    </Link>
 
-                    <div className="p-5">
+                    <div className="p-6">
                       <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#C4933E]">
                         {repo.filterCategory || repo.category}
                       </span>
-                      <h3 className="mt-1.5 font-serif text-[20px] font-normal leading-[1.2] text-[#EDEAE0]">
-                        {repo.name}
+                      <h3 className="mt-1.5 font-serif text-[22px] font-normal leading-[1.2] text-[#EDEAE0]">
+                        <Link
+                          href={`/projects/${repo.slug}`}
+                          className="no-underline transition-colors hover:text-[#C4933E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C4933E]"
+                        >
+                          {repo.name}
+                        </Link>
                       </h3>
-                      <p className="mt-2.5 font-sans text-[13.5px] leading-[1.6] text-[rgba(237,234,224,0.68)]">
+                      <p className="mt-2.5 font-sans text-[14px] leading-[1.62] text-[rgba(237,234,224,0.7)]">
                         {repo.description || repo.summary}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex flex-col gap-4 px-5 pb-5 pt-2">
+                  <div className="flex flex-col gap-4 px-6 pb-6 pt-2">
                     {repo.tags && repo.tags.length > 0 && (
                       <div className="flex flex-wrap gap-1.5">
                         {repo.tags.slice(0, 4).map((tag) => (
@@ -327,15 +338,17 @@ export default function ProjectArchiveClient() {
                       </div>
                     )}
 
-                    <a
-                      href={repo.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 border-t border-[rgba(237,234,224,0.08)] pt-3.5 font-sans text-[12.5px] font-medium text-[#EDEAE0] no-underline transition-colors hover:text-[#C4933E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C4933E]"
+                    <Link
+                      href={`/projects/${repo.slug}`}
+                      className="group/cta inline-flex items-center gap-1.5 border-t border-[rgba(237,234,224,0.08)] pt-4 font-sans text-[13px] font-medium text-[#EDEAE0] no-underline transition-colors hover:text-[#C4933E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C4933E]"
                     >
-                      <span>View on GitHub</span>
-                      <ArrowUpRight size={14} className="text-[#C4933E]" aria-hidden="true" />
-                    </a>
+                      <span>Explore Case Study</span>
+                      <ArrowRight
+                        size={14}
+                        className="text-[#C4933E] transition-transform duration-200 group-hover/cta:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </Link>
                   </div>
                 </article>
               ))}
