@@ -224,7 +224,7 @@ const AboutSection = ({ userData, limit }) => {
                 style={{
                   fontSize: '11px',
                   fontWeight: 600,
-                  color: 'var(--color-accent, #B8862F)',
+                  color: 'var(--color-accent, #C4933E)',
                   letterSpacing: '0.08em',
                   fontVariantCaps: 'all-small-caps',
                   textTransform: 'uppercase',

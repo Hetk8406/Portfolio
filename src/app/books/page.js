@@ -1,53 +1,42 @@
-"use client";
-
-import React, { useEffect } from 'react';
-import Lenis from 'lenis';
+import React from 'react';
+import Link from 'next/link';
 import Navigation from '../../components/Navigation';
 import AnantaShowcase from '../../components/AnantaShowcase';
-import ContactFooter from '../../components/ContactFooter';
-import userData from '../../../userProfileData.json';
+import { resumeData } from '../../data/resumeData';
+
+export const metadata = {
+  title: 'The Bookshelf — Ananta Duology | Het Kikani',
+  description:
+    'The Ananta science-fiction duology by Het Kikani: Ananta: The Infinite Cycle and Ananta: The Unwritten Dark, with full PDF previews and downloads.',
+};
 
 export default function BooksPage() {
-  const profileData = userData?.userProfileData;
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    // Initialize Lenis smooth scroll
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.5,
-    });
-
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
-
-    // Scroll to top on mount
-    window.scrollTo(0, 0);
-
-    return () => {
-      lenis.destroy();
-    };
-  }, []);
-
   return (
-    <div style={{ background: 'var(--color-base, #13151C)', minHeight: '100vh', position: 'relative' }}>
+    <div className="min-h-screen bg-[#0C0D10]">
       <Navigation />
 
-      {/* Spacer to push content below fixed navigation */}
-      <div style={{ height: '100px' }} />
+      <main className="pt-[76px]">
+        <AnantaShowcase isStandalonePage />
+      </main>
 
-      <AnantaShowcase />
-
-      <ContactFooter userData={profileData} />
+      <footer className="border-t border-[rgba(237,234,224,0.10)] bg-[#0C0D10]">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-4 px-6 py-10 sm:flex-row sm:items-center md:px-10">
+          <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[rgba(237,234,224,0.5)]">
+            {resumeData.personal.name} · The Ananta Duology
+          </div>
+          <div className="flex flex-wrap items-center gap-6 font-sans text-[13px] text-[rgba(237,234,224,0.72)]">
+            <Link href="/" className="no-underline transition-colors hover:text-[#C4933E]">
+              Home
+            </Link>
+            <Link href="/projects" className="no-underline transition-colors hover:text-[#C4933E]">
+              Projects
+            </Link>
+            <Link href="/about" className="no-underline transition-colors hover:text-[#C4933E]">
+              About
+            </Link>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

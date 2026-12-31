@@ -4,7 +4,7 @@
       "name": "Het Kikani",
       "headline": "Aspiring AI/ML Engineer | Data Science",
       "location": "Ahmedabad, India",
-      "profilePicture": "/images/profile.png",
+      "profilePicture": "/images/profile.webp",
       "socialLinks": {
         "instagram": "https://www.instagram.com/hetkikani_804",
         "twitter": "https://x.com/HetKikani_804",
@@ -51,72 +51,72 @@
           "name": "Version Control",
           "issuer": "Coursera",
           "date": "2025",
-          "link": "/images/certificates/Coursera Version Control.jpg",
-          "image": "Coursera Version Control.jpg",
+          "link": "/images/certificates/Coursera Version Control.webp",
+          "image": "Coursera Version Control.webp",
           "description": "Mastery of Git, branching methodologies, repository workflows, and collaborative codebase version management."
         },
         {
           "name": "Google Certificate",
           "issuer": "Google",
           "date": "2025",
-          "link": "/images/certificates/Google Certificate.jpg",
-          "image": "Google Certificate.jpg",
+          "link": "/images/certificates/Google Certificate.webp",
+          "image": "Google Certificate.webp",
           "description": "Foundational professional skills certified by Google covering core computing concepts and modern digital productivity."
         },
         {
           "name": "Generative AI",
           "issuer": "Simplilearn",
           "date": "2025",
-          "link": "/images/certificates/Simplilearn -GenAI.jpg",
-          "image": "Simplilearn -GenAI.jpg",
+          "link": "/images/certificates/Simplilearn -GenAI.webp",
+          "image": "Simplilearn -GenAI.webp",
           "description": "In-depth studies in neural networks, GANs, transformer models, and deployment of generative systems in cloud platforms."
         },
         {
           "name": "Python for Everyone",
           "issuer": "Coursera / University of Michigan",
           "date": "2024",
-          "link": "/images/certificates/Coursera -Pyton for Everyone.jpg",
-          "image": "Coursera -Pyton for Everyone.jpg",
+          "link": "/images/certificates/Coursera -Pyton for Everyone.webp",
+          "image": "Coursera -Pyton for Everyone.webp",
           "description": "Comprehensive studies in python covering data access, network programming, databases, and structured data structures."
         },
         {
           "name": "Generative AI",
           "issuer": "Coursera",
           "date": "2024",
-          "link": "/images/certificates/Coursera_Certificate_Generative AI.jpg",
-          "image": "Coursera_Certificate_Generative AI.jpg",
+          "link": "/images/certificates/Coursera_Certificate_Generative AI.webp",
+          "image": "Coursera_Certificate_Generative AI.webp",
           "description": "Exploration of generative model architectures, prompt engineering, LLMs, and ethical implementation of AI technologies."
         },
         {
           "name": "Developing Interpersonal Skills",
           "issuer": "Coursera",
           "date": "2023",
-          "link": "/images/certificates/Coursera -Developing Interpersonal Skills.jpg",
-          "image": "Coursera -Developing Interpersonal Skills.jpg",
+          "link": "/images/certificates/Coursera -Developing Interpersonal Skills.webp",
+          "image": "Coursera -Developing Interpersonal Skills.webp",
           "description": "Training focused on effective communication, active listening, conflict resolution, and collaborative team dynamics."
         },
         {
           "name": "Introduction to Python",
           "issuer": "Coursera",
           "date": "2023",
-          "link": "/images/certificates/Coursera -Intoduction to Python.jpg",
-          "image": "Coursera -Intoduction to Python.jpg",
+          "link": "/images/certificates/Coursera -Intoduction to Python.webp",
+          "image": "Coursera -Intoduction to Python.webp",
           "description": "Core concepts of Python programming including variables, loops, control structures, and basic data structures."
         },
         {
           "name": "Programming with Scratch",
           "issuer": "Coursera",
           "date": "2023",
-          "link": "/images/certificates/Coursera -Programming with Scratch.jpg",
-          "image": "Coursera -Programming with Scratch.jpg",
+          "link": "/images/certificates/Coursera -Programming with Scratch.webp",
+          "image": "Coursera -Programming with Scratch.webp",
           "description": "Foundational programming logic, computational thinking, and block-based visual application development."
         },
         {
           "name": "Python Fundamentals for Beginners",
           "issuer": "Great Learning",
           "date": "2023",
-          "link": "/images/certificates/Python fundamentals for beginner -Great learning.jpg",
-          "image": "Python fundamentals for beginner -Great learning.jpg",
+          "link": "/images/certificates/Python fundamentals for beginner -Great learning.webp",
+          "image": "Python fundamentals for beginner -Great learning.webp",
           "description": "Acquisition of basic programming logic, object-oriented concepts, and algorithmic thinking utilizing Python."
         }
       ]

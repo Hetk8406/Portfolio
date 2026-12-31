@@ -83,8 +83,8 @@ const ContactFooter = ({ userData }) => {
                 <Mail size={16} color="var(--text-secondary)" />
                 <div>
                   <div className="font-sans" style={{ fontSize: '11px', color: 'var(--color-secondary, #5B7B9A)', textTransform: 'uppercase', letterSpacing: '0.08em', fontVariantCaps: 'all-small-caps', fontWeight: 600 }}>Email</div>
-                  <a href={`mailto:${userData?.personalInfo?.email || "hetkikani880@gmail.com"}`} style={{ fontSize: '14px', color: 'var(--text-primary)', textDecoration: 'none', fontWeight: '400' }}>
-                    {userData?.personalInfo?.email || "hetkikani880@gmail.com"}
+                  <a href={`mailto:${userData?.personalInfo?.email || "hetkikani990@gmail.com"}`} style={{ fontSize: '14px', color: 'var(--text-primary)', textDecoration: 'none', fontWeight: '400' }}>
+                    {userData?.personalInfo?.email || "hetkikani990@gmail.com"}
                   </a>
                 </div>
               </div>
@@ -181,7 +181,7 @@ const ContactFooter = ({ userData }) => {
                     color: '#0A0A0B',
                     fontWeight: '500',
                     fontSize: '12px',
-                    fontFamily: 'JetBrains Mono, monospace',
+                    fontFamily: 'var(--font-jetbrains-mono), monospace',
                     textTransform: 'uppercase',
                     letterSpacing: '1px',
                     cursor: 'pointer',
@@ -235,7 +235,7 @@ const SocialIcon = ({ platform, url }) => {
         background: 'rgba(255, 255, 255, 0.01)',
         color: 'var(--text-secondary)',
         fontSize: '11px',
-        fontFamily: 'JetBrains Mono, monospace',
+        fontFamily: 'var(--font-jetbrains-mono), monospace',
         textDecoration: 'none',
         transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
         zIndex: 2

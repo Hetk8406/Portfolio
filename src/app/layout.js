@@ -1,5 +1,6 @@
 import { Fraunces, Instrument_Sans, JetBrains_Mono } from "next/font/google";
-import "../index.css";
+import SmoothScrollProvider from "../components/SmoothScrollProvider";
+import "./globals.css";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -20,8 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: "Het Kikani — Systems & Ideas",
-  description: "Developer & Author Portfolio Website",
+  title: "Het Kikani — Aspiring AI/ML Engineer | Data Science",
+  description:
+    "Portfolio of Het Kikani, an aspiring AI/ML engineer and Data Science student in Ahmedabad, India building practical machine learning applications, predictive models, and full-stack software.",
 };
 
 export default function RootLayout({ children }) {
@@ -30,8 +32,9 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${fraunces.variable} ${instrumentSans.variable} ${jetbrainsMono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+      </body>
     </html>
   );
 }
-

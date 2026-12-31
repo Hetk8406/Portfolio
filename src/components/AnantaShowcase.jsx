@@ -1,16 +1,13 @@
+"use client";
+
 import React, { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Eye, Download, X, ArrowLeft, ArrowRight, BookOpen, Clock, FileText, Globe } from 'lucide-react';
 import Link from 'next/link';
 import { BentoGrid, BentoCard } from './bento';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
-const AnantaShowcase = ({ limit }) => {
+const AnantaShowcase = ({ limit, isStandalonePage = false }) => {
   const [selectedBook, setSelectedBook] = useState(null);
   const [readingBook, setReadingBook] = useState(null);
 
@@ -20,7 +17,7 @@ const AnantaShowcase = ({ limit }) => {
       title: "Ananta: The Infinite Cycle",
       volume: "VOLUME 01",
       pdfUrl: "/Ananta - The Infinite Cycle.pdf",
-      coverImage: "ananta-vol1.png",
+      coverImage: "ananta-vol1.webp",
       fit: "contain",
       position: "center",
       tagline: "A memory is not a recording. It is a fragile reconstruction of what once was.",
@@ -37,7 +34,7 @@ const AnantaShowcase = ({ limit }) => {
       title: "Ananta: The Unwritten Dark",
       volume: "VOLUME 02",
       pdfUrl: "/Ananta - The Unwritten Dark.pdf",
-      coverImage: "ananta-vol2.png",
+      coverImage: "ananta-vol2.webp",
       fit: "contain",
       position: "center",
       tagline: "At the end of memory erosion lies the silence between code segments.",
@@ -75,49 +72,48 @@ const AnantaShowcase = ({ limit }) => {
 
   const booksGridRef = useRef(null);
 
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion || !booksGridRef.current) return;
-
-    const bookCards = booksGridRef.current.querySelectorAll('.book-entry-card');
-    if (!bookCards.length) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        bookCards,
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.7,
-          stagger: 0.08,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: booksGridRef.current,
-            start: 'top 85%',
-            toggleActions: 'play none none none',
-            once: true
-          }
-        }
-      );
-    }, booksGridRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section id="books" style={{ padding: '120px 0', borderBottom: '1px solid var(--border-subtle)', background: 'var(--color-base, #13151C)' }}>
       <div className="container">
-        <div style={{ textAlign: 'center', marginBottom: '80px' }}>
-          <span className="font-sans" style={{ fontSize: '12px', fontWeight: '500', color: 'var(--color-accent, #B8862F)', letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '12px', display: 'block' }}>
-            Sci-Fi Duology
+        <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+          <span className="font-mono" style={{ fontSize: '11px', fontWeight: '500', color: 'var(--color-accent, #C4933E)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '12px', display: 'block' }}>
+            Connected Sci-Fi Duology · Two Volumes
           </span>
-          <h2 className="font-serif" style={{ fontSize: 'clamp(32px, 5vw, 54px)', fontWeight: '300', lineHeight: '1.1', marginBottom: '16px', color: 'var(--color-text, #EDEAE0)' }}>
-            Books
-          </h2>
-          <p className="font-serif" style={{ color: 'rgba(237, 234, 224, 0.75)', fontSize: '16px', maxWidth: '600px', margin: '0 auto', fontWeight: '300', lineHeight: '1.6' }}>
+          {isStandalonePage ? (
+            <h1 className="font-serif" style={{ fontSize: 'clamp(38px, 6vw, 64px)', fontWeight: '300', lineHeight: '1.05', letterSpacing: '-0.03em', marginBottom: '16px', color: 'var(--color-text, #EDEAE0)' }}>
+              The Bookshelf
+            </h1>
+          ) : (
+            <h2 className="font-serif" style={{ fontSize: 'clamp(32px, 5vw, 54px)', fontWeight: '300', lineHeight: '1.1', marginBottom: '16px', color: 'var(--color-text, #EDEAE0)' }}>
+              Books
+            </h2>
+          )}
+          <p className="font-serif" style={{ color: 'rgba(237, 234, 224, 0.75)', fontSize: '16.5px', maxWidth: '620px', margin: '0 auto', fontWeight: '300', lineHeight: '1.68' }}>
             A story about loops, memory, and reality. Mapping existential queries onto technological allegories.
           </p>
+
+          {/* Duology Connection Strip */}
+          <div style={{
+            maxWidth: '680px',
+            margin: '32px auto 0',
+            padding: '14px 20px',
+            borderTop: '1px solid rgba(237, 234, 224, 0.12)',
+            borderBottom: '1px solid rgba(237, 234, 224, 0.12)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexWrap: 'wrap',
+            gap: '12px',
+            fontFamily: 'var(--font-jetbrains-mono), monospace',
+            fontSize: '11px',
+            letterSpacing: '0.06em',
+            textTransform: 'uppercase',
+            color: 'rgba(237, 234, 224, 0.65)'
+          }}>
+            <span style={{ color: '#EDEAE0' }}>Book 01 · The Infinite Cycle</span>
+            <span style={{ color: '#C4933E' }} aria-hidden="true">→</span>
+            <span style={{ color: '#EDEAE0' }}>Book 02 · The Unwritten Dark</span>
+          </div>
         </div>
 
         <BentoGrid ref={booksGridRef} style={{ maxWidth: '1100px', margin: '0 auto' }}>
@@ -135,7 +131,7 @@ const AnantaShowcase = ({ limit }) => {
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                opacity: 0,
+                opacity: 1,
                 minHeight: '440px'
               }}
             >
@@ -184,11 +180,14 @@ const AnantaShowcase = ({ limit }) => {
                   position: 'relative',
                   overflow: 'hidden'
                 }}>
-                  <img
+                  <Image
                     src={`/images/books/${book.coverImage}`}
-                    alt={book.title}
+                    alt={`${book.title} book cover`}
+                    width={160}
+                    height={216}
                     style={{
                       height: '100%',
+                      width: 'auto',
                       maxWidth: '160px',
                       objectFit: 'contain',
                       borderRadius: '4px',
@@ -386,16 +385,18 @@ const AnantaShowcase = ({ limit }) => {
                     justifyContent: 'center',
                     height: '480px'
                   }} className="book-detail-cover-container">
-                    <img
-                      src={`/images/books/${selectedBook.coverImage}`}
-                      alt={selectedBook.title}
-                      style={{
-                        maxHeight: '100%',
-                        maxWidth: '100%',
-                        objectFit: 'contain',
-                        filter: 'drop-shadow(0 15px 30px rgba(0,0,0,0.75))'
-                      }}
-                    />
+                    <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+                      <Image
+                        src={`/images/books/${selectedBook.coverImage}`}
+                        alt={`${selectedBook.title} cover preview`}
+                        fill
+                        sizes="(max-width: 768px) 80vw, 360px"
+                        style={{
+                          objectFit: 'contain',
+                          filter: 'drop-shadow(0 15px 30px rgba(0,0,0,0.75))'
+                        }}
+                      />
+                    </div>
                   </div>
                   
                   {/* Publication Metadata Deck */}
@@ -728,11 +729,15 @@ const AnantaShowcase = ({ limit }) => {
               zIndex: 10
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                <img
+                <Image
                   src={`/images/books/${readingBook.coverImage}`}
-                  alt={readingBook.title}
+                  alt={`${readingBook.title} thumbnail`}
+                  width={28}
+                  height={40}
                   style={{
                     height: '40px',
+                    width: 'auto',
+                    objectFit: 'cover',
                     borderRadius: '2px',
                     border: '1px solid rgba(255,255,255,0.06)'
                   }}
