@@ -41,8 +41,16 @@ const SKILL_PROJECT_LINKS = [
 ];
 
 export default function AboutPage() {
-  const { personal, contact, experience, education, technicalSkills, certifications, languages } =
-    resumeData;
+  const {
+    personal,
+    contact,
+    experience,
+    education,
+    technicalSkills,
+    certifications,
+    additionalCertifications,
+    languages,
+  } = resumeData;
 
   return (
     <div className="min-h-screen bg-[#0C0D10]">
@@ -279,13 +287,22 @@ export default function AboutPage() {
                 Certifications
               </h2>
               <p className="mt-2 font-sans text-[13.5px] leading-[1.6] text-[rgba(237,234,224,0.58)]">
-                Six certifications listed on the current resume. Previews are
-                shown where matching certificate scans exist.
+                Six certifications listed on the current resume, plus four
+                additional completed certificates with image previews.
               </p>
             </div>
 
             <div className="md:col-span-8">
               <CertificationsList certifications={certifications} />
+
+              {additionalCertifications && additionalCertifications.length > 0 && (
+                <div className="mt-10">
+                  <p className="mb-3 font-mono text-[10.5px] uppercase tracking-[0.1em] text-[rgba(237,234,224,0.5)]">
+                    Additional Certifications
+                  </p>
+                  <CertificationsList certifications={additionalCertifications} />
+                </div>
+              )}
             </div>
           </section>
 

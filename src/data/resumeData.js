@@ -203,6 +203,33 @@ export const resumeData = {
     },
   ],
 
+  additionalCertifications: [
+    {
+      name: 'Generative AI',
+      issuer: 'Simplilearn',
+      date: '2025',
+      image: '/images/certificates/Simplilearn -GenAI.webp',
+    },
+    {
+      name: 'Python for Everyone',
+      issuer: 'Coursera / University of Michigan',
+      date: '2024',
+      image: '/images/certificates/Coursera -Pyton for Everyone.webp',
+    },
+    {
+      name: 'Programming with Scratch',
+      issuer: 'Coursera',
+      date: '2023',
+      image: '/images/certificates/Coursera -Programming with Scratch.webp',
+    },
+    {
+      name: 'Python Fundamentals for Beginners',
+      issuer: 'Great Learning',
+      date: '2023',
+      image: '/images/certificates/Python fundamentals for beginner -Great learning.webp',
+    },
+  ],
+
   languages: ['English', 'Hindi', 'Gujarati'],
 };
 
